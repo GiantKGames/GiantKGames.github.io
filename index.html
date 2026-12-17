@@ -17,11 +17,13 @@
     body { margin:0; min-height:100vh; background:#090f15; color:var(--white); font-family:Arial,Helvetica,sans-serif; -webkit-font-smoothing:antialiased; }
     a { color:inherit; text-decoration:none; }
     a:focus-visible { outline:2px solid #fff; outline-offset:4px; }
-    .page { min-height:100svh; padding:clamp(10px,2vw,26px); display:flex; justify-content:center; }
-    .hero { isolation:isolate; position:relative; overflow:hidden; width:100%; max-width:1650px; min-height:calc(100svh - 52px); border-radius:16px; display:flex; flex-direction:column; justify-content:space-between; background:#17232b; box-shadow:0 22px 80px #0008; }
+    .page { min-height:100svh; padding:0; display:flex; width:100%; }
+    .hero { isolation:isolate; position:relative; overflow:hidden; width:100%; min-height:100svh; border-radius:0; display:flex; flex-direction:column; justify-content:space-between; background:#17232b; }
+    /* Full-bleed background: cover fills the viewport but crops at non-matching aspect ratios. */
+    /* The portrait image should ideally be a separately framed Unreal Engine render. */
     /* Blurred back layer; sharp scene on top. */
     .hero::before { content:""; position:absolute; z-index:-3; inset:-32px; background:url('images/nowhere-dawn/hero-desktop.webp') center/cover no-repeat; filter:blur(23px) brightness(.46); }
-    .hero-scene { position:absolute; z-index:-2; inset:0; background:url('images/nowhere-dawn/hero-desktop.webp') center/cover no-repeat; }
+    .hero-scene { position:absolute; z-index:-2; inset:0; background:url('images/nowhere-dawn/hero-desktop.webp') center center/cover no-repeat; }
     .hero-shade { position:absolute; z-index:-1; inset:0; background:linear-gradient(90deg,rgba(6,12,18,.94) 0%,rgba(8,15,21,.81) 22%,rgba(9,15,20,.46) 44%,rgba(10,17,22,.06) 75%),linear-gradient(0deg,rgba(4,10,16,.95) 0%,rgba(5,10,16,.18) 24%,transparent 63%); }
     .content { width:min(100%,790px); margin:auto 0; padding:clamp(50px,8vw,130px) clamp(26px,6vw,100px) 40px; }
     .game-logo { display:block; width:min(100%,520px); max-height:250px; height:auto; object-fit:contain; object-position:left center; filter:drop-shadow(0 2px 22px rgba(0,0,0,.25)); }
@@ -45,12 +47,13 @@
     .footer { margin:0 clamp(26px,6vw,100px) 24px; padding-top:16px; border-top:1px solid rgba(255,255,255,.26); color:#b3bdc6; font-size:11px; line-height:1.65; display:flex; align-items:center; justify-content:space-between; gap:14px; }
     .footer strong { color:#fff; }
     .footer a { text-decoration:underline; text-underline-offset:3px; }
-    @media (max-width:800px) {
+    /* Tall/portrait browser windows use the portrait composition, not just phones. */
+    @media (max-aspect-ratio: 4/5) {
       .page { padding:0; } .hero { min-height:100svh; border-radius:0; }
       .hero::before { background-image:url('images/nowhere-dawn/hero-mobile.webp'); }
       .hero-scene { background-image:url('images/nowhere-dawn/hero-mobile.webp'); background-position:center top; }
       .hero-shade { background:linear-gradient(180deg,rgba(8,15,21,.03) 0%,rgba(7,12,17,.10) 28%,rgba(7,12,18,.75) 46%,rgba(5,10,16,.96) 65%,rgba(5,10,16,.99) 100%); }
-      .content { width:100%; padding:clamp(330px,50svh,560px) clamp(22px,6vw,45px) 35px; margin:0; text-align:center; }
+      .content { width:100%; padding:clamp(320px,43svh,540px) clamp(22px,6vw,45px) 35px; margin:0; text-align:center; }
       .game-logo { max-width:min(90%,420px); max-height:170px; margin:0 auto; object-position:center; }
       .logo-fallback { font-size:clamp(48px,12vw,76px); }
       .tagline { margin:18px auto 26px; font-size:clamp(13px,3.65vw,17px); }
@@ -58,7 +61,9 @@
       .follow { margin-top:36px; } .social { justify-content:center; } .social a { width:40px; height:40px; }
       .footer { margin:0 20px 20px; display:block; text-align:center; font-size:10px; } .copyright { margin-top:5px; }
     }
-    @media (max-width:370px) { .content { padding-top:42svh; } .social { gap:8px; } .social a { width:37px; height:37px; } }
+    @media (max-width:600px) { .content { padding-top:42svh; } .social { gap:8px; } .social a { width:37px; height:37px; } }
+    /* Narrow but landscape windows: keep desktop art, tighten typography and spacing. */
+    @media (min-aspect-ratio: 4/5) and (max-width:950px) { .content { padding-left:clamp(24px,5vw,55px); padding-right:20px; } .game-logo { max-width:420px; } .logo-fallback { font-size:clamp(48px,7vw,78px); } .hero-scene { background-position:58% center; } }
     @media (prefers-reduced-motion:reduce) { *,*::before,*::after { transition:none!important; } }
   </style>
 </head>
