@@ -88,10 +88,10 @@
     @media (max-aspect-ratio:4/5) {
       .hero { min-height:100svh; }
       .hero::before { background-image:url('images/nowhere-dawn/hero-mobile.webp'); background-position:center center; }
-      .hero-scene { inset:0; background-image:url('images/nowhere-dawn/hero-mobile.webp'); background-position:center center; background-size:cover; -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 60%,transparent 100%); mask-image:linear-gradient(to bottom,#000 0%,#000 60%,transparent 100%); }
-      .hero-shade { background:linear-gradient(180deg,rgba(8,15,21,.18) 0%,rgba(7,12,17,.30) 25%,rgba(7,12,18,.66) 52%,rgba(14,21,27,.93) 84%,var(--bg) 100%); }
-      .hero-content { width:100%; padding:30px clamp(22px,6vw,45px); margin:auto 0; text-align:center; }
-      .game-logo { max-width:min(90%,420px); max-height:175px; margin:0 auto; object-position:center; }
+      .hero-scene { inset:0; background-image:url('images/nowhere-dawn/hero-mobile.webp'); background-position:center top; background-size:min(100%, 560px) auto; -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 60%,transparent 100%); mask-image:linear-gradient(to bottom,#000 0%,#000 60%,transparent 100%); }
+      .hero-shade { background:linear-gradient(180deg,rgba(8,15,21,.12) 0%,rgba(7,12,17,.30) 25%,rgba(7,12,18,.66) 52%,rgba(14,21,27,.93) 84%,var(--bg) 100%); }
+      .hero-content { width:min(100%,560px); padding:30px clamp(22px,6vw,45px); margin:auto; text-align:center; }
+      .game-logo { max-width:min(90%,320px); max-height:175px; margin:0 auto; object-position:center; }
       .logo-fallback { font-size:clamp(46px,11vw,76px); }
       .tagline { margin:18px auto 26px; font-size:clamp(13px,3.65vw,17px); }
       .actions { align-items:center; } .action { width:min(100%,320px); min-height:46px; justify-content:center; }
