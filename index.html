@@ -19,12 +19,11 @@
     a:focus-visible { outline:2px solid #fff; outline-offset:4px; }
     .page { min-height:100svh; padding:0; display:flex; width:100%; }
     .hero { isolation:isolate; position:relative; overflow:hidden; width:100%; min-height:100svh; border-radius:0; display:flex; flex-direction:column; justify-content:space-between; background:#17232b; }
-    /* Full-bleed background: cover fills the viewport but crops at non-matching aspect ratios. */
-    /* The portrait image should ideally be a separately framed Unreal Engine render. */
-    /* Blurred back layer; sharp scene on top. */
-    .hero::before { content:""; position:absolute; z-index:-3; inset:-32px; background:url('images/nowhere-dawn/hero-desktop.webp') center/cover no-repeat; filter:blur(23px) brightness(.46); }
-    .hero-scene { position:absolute; z-index:-2; inset:0; background:url('images/nowhere-dawn/hero-desktop.webp') center center/cover no-repeat; }
-    .hero-shade { position:absolute; z-index:-1; inset:0; background:linear-gradient(90deg,rgba(6,12,18,.94) 0%,rgba(8,15,21,.81) 22%,rgba(9,15,20,.46) 44%,rgba(10,17,22,.06) 75%),linear-gradient(0deg,rgba(4,10,16,.95) 0%,rgba(5,10,16,.18) 24%,transparent 63%); }
+    /* Outer scene: a softly blurred backdrop covering the browser window. */
+    .hero::before { content:""; position:absolute; z-index:-3; inset:-45px; background:url('images/nowhere-dawn/hero-desktop.webp') center/cover no-repeat; filter:blur(35px) brightness(.38) saturate(.8); transform:scale(1.04); }
+    /* Inner sharp image: feather only this image, not the content or buttons. */
+    .hero-scene { position:absolute; z-index:-2; inset:2% 1%; background:url('images/nowhere-dawn/hero-desktop.webp') center/contain no-repeat; -webkit-mask-image:radial-gradient(ellipse 72% 85% at 51% 48%,#000 46%,rgba(0,0,0,.96) 58%,transparent 100%); mask-image:radial-gradient(ellipse 72% 85% at 51% 48%,#000 46%,rgba(0,0,0,.96) 58%,transparent 100%); }
+    .hero-shade { position:absolute; z-index:-1; inset:0; background:linear-gradient(90deg,rgba(5,11,17,.91) 0%,rgba(5,11,17,.69) 25%,rgba(7,14,20,.24) 57%,transparent 86%),linear-gradient(0deg,rgba(4,10,16,.91),transparent 30%); pointer-events:none; }
     .content { width:min(100%,790px); margin:auto 0; padding:clamp(50px,8vw,130px) clamp(26px,6vw,100px) 40px; }
     .game-logo { display:block; width:min(100%,520px); max-height:250px; height:auto; object-fit:contain; object-position:left center; filter:drop-shadow(0 2px 22px rgba(0,0,0,.25)); }
     .logo-fallback { display:none; margin:0; font-size:clamp(54px,6.1vw,105px); font-weight:900; line-height:.91; letter-spacing:-.06em; }
@@ -38,8 +37,8 @@
     .action[aria-disabled="true"] { opacity:.55; cursor:default; }
     .action img { width:19px; height:19px; object-fit:contain; filter:brightness(0) invert(1); }
     .action.primary img { filter:brightness(0); }
-    .follow { margin-top:55px; }
-    .follow h2 { margin:0 0 16px; color:#bdc6cd; font-size:11px; font-weight:700; letter-spacing:.22em; }
+    .follow { margin-top:38px; }
+    .follow h2 { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }
     .social { display:flex; align-items:center; flex-wrap:wrap; gap:11px; }
     .social a { width:39px; height:39px; display:grid; place-items:center; border:1px solid rgba(255,255,255,.27); background:rgba(5,12,17,.28); transition:background .2s,border-color .2s; }
     .social a:hover { background:#ffffff25; border-color:#ffffffb8; }
@@ -51,8 +50,8 @@
     @media (max-aspect-ratio: 4/5) {
       .page { padding:0; } .hero { min-height:100svh; border-radius:0; }
       .hero::before { background-image:url('images/nowhere-dawn/hero-mobile.webp'); }
-      .hero-scene { background-image:url('images/nowhere-dawn/hero-mobile.webp'); background-position:center top; }
-      .hero-shade { background:linear-gradient(180deg,rgba(8,15,21,.03) 0%,rgba(7,12,17,.10) 28%,rgba(7,12,18,.75) 46%,rgba(5,10,16,.96) 65%,rgba(5,10,16,.99) 100%); }
+      .hero-scene { inset:0 0 24%; background-image:url('images/nowhere-dawn/hero-mobile.webp'); background-position:center top; background-size:contain; -webkit-mask-image:linear-gradient(to bottom,#000 5%,#000 60%,transparent 100%); mask-image:linear-gradient(to bottom,#000 5%,#000 60%,transparent 100%); }
+      .hero-shade { background:linear-gradient(180deg,rgba(8,15,21,.03) 0%,rgba(7,12,17,.10) 28%,rgba(7,12,18,.60) 46%,rgba(5,10,16,.95) 65%,rgba(5,10,16,.99) 100%); }
       .content { width:100%; padding:clamp(320px,43svh,540px) clamp(22px,6vw,45px) 35px; margin:0; text-align:center; }
       .game-logo { max-width:min(90%,420px); max-height:170px; margin:0 auto; object-position:center; }
       .logo-fallback { font-size:clamp(48px,12vw,76px); }
@@ -86,16 +85,18 @@
         <!-- UPDATE: Change to a clickable <a class="action" href="NEW_PRESSKIT_URL" target="_blank" rel="noopener noreferrer"> ... </a> once the NEW Press Kit is public. -->
         <span class="action" aria-disabled="true" title="Press Kit coming soon"><img src="images/icons/presskit.svg" alt="">Press Kit</span>
       </div>
-      <section class="follow" aria-label="Follow the game">
-        <h2>FOLLOW THE GAME</h2>
+      <section class="follow" aria-label="Social media">
+        <h2>Social media accounts</h2>
         <div class="social">
           <a href="https://x.com/GiantKGames" target="_blank" rel="noopener noreferrer" aria-label="X" title="X"><img src="images/icons/x.svg" alt=""></a>
           <a href="https://www.youtube.com/@giantk_games" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube"><img src="images/icons/youtube.svg" alt=""></a>
           <a href="https://www.instagram.com/giantkgames/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><img src="images/icons/instagram.svg" alt=""></a>
           <a href="https://www.threads.com/@giantkgames" target="_blank" rel="noopener noreferrer" aria-label="Threads" title="Threads"><img src="images/icons/threads.svg" alt=""></a>
+          <a href="https://www.facebook.com/GiantKGames/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><img src="images/icons/facebook.svg" alt=""></a>
+          <a href="https://www.tiktok.com/@giantk_games" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok"><img src="images/icons/tiktok.svg" alt=""></a>
           <a href="https://bsky.app/profile/giantkgames.bsky.social" target="_blank" rel="noopener noreferrer" aria-label="Bluesky" title="Bluesky"><img src="images/icons/bluesky.svg" alt=""></a>
           <a href="https://space.bilibili.com/3707037328345440" target="_blank" rel="noopener noreferrer" aria-label="Bilibili" title="Bilibili"><img src="images/icons/bilibili.svg" alt=""></a>
-          <a href="https://www.facebook.com/GiantKGames/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><img src="images/icons/facebook.svg" alt=""></a>
+          <!-- Xiaohongshu: add its account URL here once available. Icon file: images/icons/xiaohongshu.svg -->
         </div>
       </section>
     </div>
