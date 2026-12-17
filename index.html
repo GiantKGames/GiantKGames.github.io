@@ -1,953 +1,104 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>GiantK Games</title>
-
-  <meta name="description"
-        content="GiantK Games — Independent game developer. Creator of Nowhere Dawn and SoulUp.">
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0e151b">
+  <title>Nowhere Dawn | GiantK Games</title>
+  <meta name="description" content="Nowhere Dawn — A lone survivor in a world lost to the fog. An upcoming game by GiantK Games.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Nowhere Dawn | GiantK Games">
+  <meta property="og:description" content="A lone survivor in a world lost to the fog.">
+  <meta property="og:image" content="https://giantkgames.github.io/images/nowhere-dawn/hero-desktop.webp">
   <style>
-    * {
-      box-sizing: border-box;
+    :root { color-scheme: dark; --white:#f6f7f8; --muted:#c0c8cf; --border:rgba(255,255,255,.35); }
+    * { box-sizing:border-box; }
+    html { background:#090f15; }
+    body { margin:0; min-height:100vh; background:#090f15; color:var(--white); font-family:Arial,Helvetica,sans-serif; -webkit-font-smoothing:antialiased; }
+    a { color:inherit; text-decoration:none; }
+    a:focus-visible { outline:2px solid #fff; outline-offset:4px; }
+    .page { min-height:100svh; padding:clamp(10px,2vw,26px); display:flex; justify-content:center; }
+    .hero { isolation:isolate; position:relative; overflow:hidden; width:100%; max-width:1650px; min-height:calc(100svh - 52px); border-radius:16px; display:flex; flex-direction:column; justify-content:space-between; background:#17232b; box-shadow:0 22px 80px #0008; }
+    /* Blurred back layer; sharp scene on top. */
+    .hero::before { content:""; position:absolute; z-index:-3; inset:-32px; background:url('images/nowhere-dawn/hero-desktop.webp') center/cover no-repeat; filter:blur(23px) brightness(.46); }
+    .hero-scene { position:absolute; z-index:-2; inset:0; background:url('images/nowhere-dawn/hero-desktop.webp') center/cover no-repeat; }
+    .hero-shade { position:absolute; z-index:-1; inset:0; background:linear-gradient(90deg,rgba(6,12,18,.94) 0%,rgba(8,15,21,.81) 22%,rgba(9,15,20,.46) 44%,rgba(10,17,22,.06) 75%),linear-gradient(0deg,rgba(4,10,16,.95) 0%,rgba(5,10,16,.18) 24%,transparent 63%); }
+    .content { width:min(100%,790px); margin:auto 0; padding:clamp(50px,8vw,130px) clamp(26px,6vw,100px) 40px; }
+    .game-logo { display:block; width:min(100%,520px); max-height:250px; height:auto; object-fit:contain; object-position:left center; filter:drop-shadow(0 2px 22px rgba(0,0,0,.25)); }
+    .logo-fallback { display:none; margin:0; font-size:clamp(54px,6.1vw,105px); font-weight:900; line-height:.91; letter-spacing:-.06em; }
+    .logo-fallback span { display:block; }
+    .tagline { margin:21px 0 36px; font-size:clamp(14px,1.5vw,19px); line-height:1.5; letter-spacing:.02em; color:#e5e9ed; }
+    .actions { display:flex; flex-direction:column; align-items:flex-start; gap:10px; }
+    .action { display:flex; align-items:center; justify-content:flex-start; gap:12px; width:238px; min-height:45px; padding:8px 15px; border:1px solid var(--border); background:rgba(8,16,23,.3); font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.065em; transition:background .2s,border-color .2s,transform .2s; backdrop-filter:blur(5px); }
+    .action:hover:not([aria-disabled="true"]) { background:#ffffff2b; border-color:#fff; transform:translateY(-1px); }
+    .action.primary { color:#14191d; background:#f3f4f5; border-color:#fff; }
+    .action.primary:hover { background:white; }
+    .action[aria-disabled="true"] { opacity:.55; cursor:default; }
+    .action img { width:19px; height:19px; object-fit:contain; filter:brightness(0) invert(1); }
+    .action.primary img { filter:brightness(0); }
+    .follow { margin-top:55px; }
+    .follow h2 { margin:0 0 16px; color:#bdc6cd; font-size:11px; font-weight:700; letter-spacing:.22em; }
+    .social { display:flex; align-items:center; flex-wrap:wrap; gap:11px; }
+    .social a { width:39px; height:39px; display:grid; place-items:center; border:1px solid rgba(255,255,255,.27); background:rgba(5,12,17,.28); transition:background .2s,border-color .2s; }
+    .social a:hover { background:#ffffff25; border-color:#ffffffb8; }
+    .social img { width:20px; height:20px; display:block; object-fit:contain; filter:brightness(0) invert(1); }
+    .footer { margin:0 clamp(26px,6vw,100px) 24px; padding-top:16px; border-top:1px solid rgba(255,255,255,.26); color:#b3bdc6; font-size:11px; line-height:1.65; display:flex; align-items:center; justify-content:space-between; gap:14px; }
+    .footer strong { color:#fff; }
+    .footer a { text-decoration:underline; text-underline-offset:3px; }
+    @media (max-width:800px) {
+      .page { padding:0; } .hero { min-height:100svh; border-radius:0; }
+      .hero::before { background-image:url('images/nowhere-dawn/hero-mobile.webp'); }
+      .hero-scene { background-image:url('images/nowhere-dawn/hero-mobile.webp'); background-position:center top; }
+      .hero-shade { background:linear-gradient(180deg,rgba(8,15,21,.03) 0%,rgba(7,12,17,.10) 28%,rgba(7,12,18,.75) 46%,rgba(5,10,16,.96) 65%,rgba(5,10,16,.99) 100%); }
+      .content { width:100%; padding:clamp(330px,50svh,560px) clamp(22px,6vw,45px) 35px; margin:0; text-align:center; }
+      .game-logo { max-width:min(90%,420px); max-height:170px; margin:0 auto; object-position:center; }
+      .logo-fallback { font-size:clamp(48px,12vw,76px); }
+      .tagline { margin:18px auto 26px; font-size:clamp(13px,3.65vw,17px); }
+      .actions { align-items:center; gap:9px; } .action { width:min(100%,320px); min-height:46px; justify-content:center; }
+      .follow { margin-top:36px; } .social { justify-content:center; } .social a { width:40px; height:40px; }
+      .footer { margin:0 20px 20px; display:block; text-align:center; font-size:10px; } .copyright { margin-top:5px; }
     }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 78px;
-    }
-
-    body {
-      margin: 0;
-      background: #171a1f;
-      color: #ffffff;
-      font-family: Arial, Helvetica, sans-serif;
-      line-height: 1.6;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    img {
-      display: block;
-      max-width: 100%;
-    }
-
-    nav {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      padding: 19px 6%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: rgba(19, 22, 27, 0.96);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-      z-index: 1000;
-    }
-
-    .logo {
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: 0.6px;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 26px;
-      font-size: 13px;
-      color: #a7adb5;
-    }
-
-    .nav-links a {
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover {
-      color: #ffffff;
-    }
-
-    .hero {
-      padding: 110px 6% 70px;
-    }
-
-    .hero-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-
-    .hero-image {
-      width: 100%;
-      overflow: hidden;
-      border: 1px solid #343a43;
-      border-radius: 10px;
-      background: #20242b;
-    }
-
-    .hero-image img {
-      width: 100%;
-      aspect-ratio: 16 / 7;
-      object-fit: cover;
-    }
-
-    .hero-content {
-      padding-top: 42px;
-    }
-
-    .studio-label {
-      margin-bottom: 15px;
-      color: #8e9aac;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 4px;
-    }
-
-    .hero h1 {
-      margin: 0;
-      font-size: clamp(50px, 7vw, 84px);
-      line-height: 0.95;
-      letter-spacing: -3px;
-    }
-
-    .tagline {
-      margin-top: 25px;
-      color: #ffffff;
-      font-size: 19px;
-    }
-
-    .hero-description {
-      max-width: 690px;
-      margin-top: 17px;
-      color: #aeb5bf;
-      font-size: 16px;
-    }
-
-    .main-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 34px;
-    }
-
-    .main-button {
-      min-width: 160px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 13px 19px;
-      border: 1px solid #3b424d;
-      border-radius: 8px;
-      background: #242a32;
-      transition: transform 0.2s, border-color 0.2s, background 0.2s;
-    }
-
-    .main-button:hover {
-      transform: translateY(-2px);
-      border-color: #737c88;
-      background: #2d343e;
-    }
-
-    .main-button.primary {
-      background: #ffffff;
-      border-color: #ffffff;
-      color: #111111;
-    }
-	
-	.main-button.disabled {
-	  background: #1c2026;
-	  border-color: #2b3038;
-	  color: #777f89;
-	  cursor: default;
-	  opacity: 0.55;
-	  pointer-events: none;
-	}
-
-	.main-button.disabled .main-button-icon {
-	  filter: brightness(0) invert(1);
-	  opacity: 0.45;
-	}
-
-	.main-button.disabled .button-text small {
-	  color: #626a74;
-	}
-
-	.main-button.disabled:hover {
-	  transform: none;
-	  background: #1c2026;
-	  border-color: #2b3038;
-	}
-
-    .main-button-icon {
-      width: 27px;
-      height: 27px;
-      flex: 0 0 27px;
-      object-fit: contain;
-      filter: brightness(0) invert(1);
-    }
-
-    .main-button.primary .main-button-icon {
-      filter: brightness(0);
-    }
-
-    .button-text {
-      text-align: left;
-    }
-
-    .button-text small {
-      display: block;
-      margin-bottom: -2px;
-      color: #a2a9b2;
-      font-size: 9px;
-      letter-spacing: 1.2px;
-    }
-
-    .button-text strong {
-      display: block;
-      font-size: 14px;
-    }
-
-    .main-button.primary .button-text small {
-      color: #666666;
-    }
-
-    section {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 90px 7%;
-    }
-
-    .section-label {
-      margin-bottom: 18px;
-      color: #8e9aac;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-    }
-
-    .section-title {
-      margin: 0 0 22px;
-      font-size: clamp(30px, 4vw, 44px);
-      line-height: 1.15;
-    }
-
-    .section-description {
-      max-width: 720px;
-      margin: 0;
-      color: #aeb5bf;
-      font-size: 16px;
-    }
-
-    .video-wrapper {
-      position: relative;
-      width: 100%;
-      padding-top: 56.25%;
-      margin-top: 42px;
-      overflow: hidden;
-      border: 1px solid #343a43;
-      border-radius: 12px;
-      background: #20242b;
-    }
-
-    .video-wrapper iframe {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-      margin-top: 38px;
-    }
-
-    .gallery-item {
-      overflow: hidden;
-      border: 1px solid #343a43;
-      border-radius: 10px;
-      background: #20242b;
-    }
-
-    .gallery-item img {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
-      transition: transform 0.35s;
-    }
-
-    .gallery-item:hover img {
-      transform: scale(1.02);
-    }
-
-    .other-game {
-      display: grid;
-      grid-template-columns: 300px 1fr;
-      gap: 34px;
-      align-items: center;
-      padding: 26px;
-      border: 1px solid #343a43;
-      border-radius: 12px;
-      background: #1d2127;
-    }
-
-    .other-game-image {
-      overflow: hidden;
-      border-radius: 8px;
-      background: #20242b;
-    }
-
-    .other-game-image img {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
-    }
-
-    .other-game-content h3 {
-      margin: 0 0 8px;
-      font-size: 30px;
-    }
-
-    .other-game-content p {
-      margin: 0 0 22px;
-      color: #aeb5bf;
-    }
-
-    .small-button {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 11px 16px;
-      border: 1px solid #3b424d;
-      border-radius: 7px;
-      background: #242a32;
-      color: #ffffff;
-      font-size: 13px;
-      transition: 0.2s;
-    }
-
-    .small-button:hover {
-      border-color: #737c88;
-      background: #2d343e;
-    }
-
-    .small-button img {
-      width: 19px;
-      height: 19px;
-      object-fit: contain;
-      filter: brightness(0) invert(1);
-    }
-
-    .social-header {
-      max-width: 620px;
-      margin-bottom: 28px;
-      color: #aeb5bf;
-    }
-
-    .social-icons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .social-icon-button {
-      position: relative;
-      width: 48px;
-      height: 48px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid #3b424d;
-      border-radius: 8px;
-      background: #242a32;
-      transition: transform 0.2s, background 0.2s, border-color 0.2s;
-    }
-
-    .social-icon-button:hover {
-      transform: translateY(-2px);
-      background: #303742;
-      border-color: #737c88;
-    }
-
-    .social-icon-button img {
-      width: 23px;
-      height: 23px;
-      object-fit: contain;
-      filter: brightness(0) invert(1);
-    }
-
-    .social-icon-button::after {
-      content: attr(data-name);
-      position: absolute;
-      bottom: -34px;
-      left: 50%;
-      transform: translateX(-50%);
-      padding: 4px 8px;
-      border-radius: 4px;
-      background: #303742;
-      color: #ffffff;
-      font-size: 10px;
-      white-space: nowrap;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.15s;
-    }
-
-    .social-icon-button:hover::after {
-      opacity: 1;
-    }
-
-    .contact {
-      text-align: center;
-      padding-bottom: 110px;
-    }
-
-    .contact h2 {
-      margin: 0 0 8px;
-      font-size: 38px;
-    }
-
-    .contact p {
-      margin: 0;
-      color: #aeb5bf;
-    }
-
-    .email {
-      display: inline-block;
-      margin-top: 20px;
-      padding-bottom: 3px;
-      border-bottom: 1px solid #68707b;
-      color: #ffffff;
-      font-size: 17px;
-    }
-
-    footer {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 28px 7%;
-      display: flex;
-      justify-content: space-between;
-      border-top: 1px solid #343a43;
-      color: #818994;
-      font-size: 11px;
-    }
-
-    @media (max-width: 760px) {
-      html {
-        scroll-padding-top: 68px;
-      }
-
-      nav {
-        padding: 16px 5%;
-      }
-
-      .logo {
-        font-size: 16px;
-      }
-
-      .nav-links {
-        gap: 13px;
-        font-size: 11px;
-      }
-
-      .hero {
-        padding: 92px 5% 55px;
-      }
-
-      .hero-image img {
-        aspect-ratio: 16 / 9;
-      }
-
-      .hero-content {
-        padding-top: 30px;
-      }
-
-      .hero h1 {
-        font-size: clamp(44px, 13vw, 64px);
-        letter-spacing: -2px;
-      }
-
-      .tagline {
-        font-size: 17px;
-      }
-
-      .main-buttons {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-
-      .main-button {
-        width: 100%;
-        max-width: 270px;
-      }
-
-      section {
-        padding: 70px 6%;
-      }
-
-      .gallery {
-        grid-template-columns: 1fr;
-      }
-
-      .other-game {
-        grid-template-columns: 1fr;
-      }
-
-      .other-game-image {
-        max-width: 420px;
-      }
-
-      .social-icon-button {
-        width: 45px;
-        height: 45px;
-      }
-
-      footer {
-        flex-direction: column;
-        gap: 5px;
-      }
-    }
-	
-	.gallery-item img {
-	  cursor: zoom-in;
-	}
-
-	.lightbox {
-	  position: fixed;
-	  inset: 0;
-
-	  display: none;
-	  align-items: center;
-	  justify-content: center;
-
-	  padding: 40px;
-
-	  background: rgba(0, 0, 0, 0.9);
-
-	  z-index: 5000;
-	}
-
-	.lightbox.active {
-	  display: flex;
-	}
-
-	.lightbox img {
-	  max-width: 95vw;
-	  max-height: 90vh;
-
-	  width: auto;
-	  height: auto;
-
-	  object-fit: contain;
-
-	  border-radius: 6px;
-
-	  box-shadow:
-		0 20px 60px rgba(0, 0, 0, 0.6);
-	}
-
-	.lightbox-close {
-	  position: absolute;
-
-	  top: 20px;
-	  right: 28px;
-
-	  color: #ffffff;
-
-	  font-size: 42px;
-
-	  line-height: 1;
-
-	  cursor: pointer;
-	}
+    @media (max-width:370px) { .content { padding-top:42svh; } .social { gap:8px; } .social a { width:37px; height:37px; } }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { transition:none!important; } }
   </style>
 </head>
-
 <body>
-
-  <nav>
-    <a class="logo" href="#top">GiantK Games</a>
-
-    <div class="nav-links">
-      <a href="#game">Game</a>
-      <a href="#gallery">Gallery</a>
-      <a href="#social">Social</a>
-      <a href="#contact">Contact</a>
-    </div>
-  </nav>
-
-  <header class="hero" id="top">
-    <div class="hero-inner">
-
-      <div class="hero-image">
-        <img src="images/nowhere-dawn/hero.png"
-             alt="Nowhere Dawn">
+<div class="page">
+  <main class="hero" aria-label="Nowhere Dawn official game website">
+    <div class="hero-scene" role="img" aria-label="A lone survivor facing a house in dense fog"></div>
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="content">
+      <!-- Replace images/nowhere-dawn/logo.png with your official transparent logo. If missing, a text title is shown instead. -->
+      <h1 style="margin:0">
+        <img class="game-logo" src="images/nowhere-dawn/logo.png" alt="NOWHERE DAWN" onerror="this.style.display='none';document.getElementById('logo-fallback').style.display='block'">
+        <span class="logo-fallback" id="logo-fallback" aria-hidden="true"><span>NOWHERE</span><span>DAWN</span></span>
+      </h1>
+      <p class="tagline">A lone survivor in a world lost to the fog.</p>
+      <div class="actions">
+        <a class="action primary" href="https://store.steampowered.com/app/4881140/Nowhere_Dawn/" target="_blank" rel="noopener noreferrer"><img src="images/icons/steam.svg" alt="">Wishlist on Steam</a>
+        <!-- UPDATE: Replace old July teaser URL below with the December 2026 teaser URL. -->
+        <a class="action" href="https://youtu.be/uNPQ-Ch0uZE" target="_blank" rel="noopener noreferrer"><img src="images/icons/play.svg" alt="">Watch Teaser</a>
+        <!-- UPDATE: Change to a clickable <a class="action" href="NEW_PRESSKIT_URL" target="_blank" rel="noopener noreferrer"> ... </a> once the NEW Press Kit is public. -->
+        <span class="action" aria-disabled="true" title="Press Kit coming soon"><img src="images/icons/presskit.svg" alt="">Press Kit</span>
       </div>
-
-      <div class="hero-content">
-        <div class="studio-label">
-          GIANTK GAMES
+      <section class="follow" aria-label="Follow the game">
+        <h2>FOLLOW THE GAME</h2>
+        <div class="social">
+          <a href="https://x.com/GiantKGames" target="_blank" rel="noopener noreferrer" aria-label="X" title="X"><img src="images/icons/x.svg" alt=""></a>
+          <a href="https://www.youtube.com/@giantk_games" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube"><img src="images/icons/youtube.svg" alt=""></a>
+          <a href="https://www.instagram.com/giantkgames/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><img src="images/icons/instagram.svg" alt=""></a>
+          <a href="https://www.threads.com/@giantkgames" target="_blank" rel="noopener noreferrer" aria-label="Threads" title="Threads"><img src="images/icons/threads.svg" alt=""></a>
+          <a href="https://bsky.app/profile/giantkgames.bsky.social" target="_blank" rel="noopener noreferrer" aria-label="Bluesky" title="Bluesky"><img src="images/icons/bluesky.svg" alt=""></a>
+          <a href="https://space.bilibili.com/3707037328345440" target="_blank" rel="noopener noreferrer" aria-label="Bilibili" title="Bilibili"><img src="images/icons/bilibili.svg" alt=""></a>
+          <a href="https://www.facebook.com/GiantKGames/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><img src="images/icons/facebook.svg" alt=""></a>
         </div>
-
-        <h1>
-          NOWHERE DAWN
-        </h1>
-
-        <div class="tagline">
-          A foggy city. The infected. A lone survivor.
-        </div>
-
-        <p class="hero-description">
-          A post-apocalyptic survival action game.
-          Explore abandoned roads, towns and cities shrouded in fog,
-          avoid the infected, and follow the traces of survivors.
-        </p>
-
-        <div class="main-buttons">
-
-          <a class="main-button primary"
-             href="https://store.steampowered.com/app/4881140/Nowhere_Dawn/"
-             target="_blank"
-             rel="noopener noreferrer">
-
-            <img class="main-button-icon"
-                 src="images/icons/steam.svg"
-                 alt="">
-
-            <div class="button-text">
-              <small>VIEW ON</small>
-              <strong>Steam</strong>
-            </div>
-          </a>
-
-          <a class="main-button"
-             href="https://youtu.be/uNPQ-Ch0uZE"
-             target="_blank"
-             rel="noopener noreferrer">
-
-            <img class="main-button-icon"
-                 src="images/icons/play.svg"
-                 alt="">
-
-            <div class="button-text">
-              <small>WATCH</small>
-              <strong>Trailer</strong>
-            </div>
-          </a>
-			
-			<!--
-			Press Kit URL:
-			https://drive.google.com/drive/folders/1zSQNx3umNqxjiDA73wBm2z-I6LCBbZEg?usp=drive_link
-			-->
-
-		<div class="main-button disabled" 
-			aria-disabled="true">
-
-		  <img class="main-button-icon"
-				src="images/icons/presskit.svg"
-				alt="">
-
-			<div class="button-text">
-			  <small>COMING SOON</small>
-			  <strong>Press Kit</strong>
-			</div>
-
-		</div>
-
-        </div>
-      </div>
+      </section>
     </div>
-  </header>
-
-  <section id="game">
-
-    <div class="section-label">
-      About the Game
-    </div>
-
-    <h2 class="section-title">
-      Survive the fog.
-    </h2>
-
-    <p class="section-description">
-      The world has fallen silent.
-      Move through abandoned roads, towns and cities where the infected still wander.
-      Search for resources, avoid unnecessary encounters,
-      and follow the traces left behind by other survivors.
-    </p>
-
-    <div class="video-wrapper">
-      <iframe
-        src="https://www.youtube.com/embed/uNPQ-Ch0uZE"
-        title="Nowhere Dawn Trailer"
-        loading="lazy"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        allowfullscreen>
-      </iframe>
-    </div>
-
-  </section>
-
-  <section id="gallery">
-
-    <div class="section-label">
-      Screenshots
-    </div>
-
-    <h2 class="section-title">
-      Lost in the fog.
-    </h2>
-
-    <div class="gallery">
-
-      <div class="gallery-item">
-        <img src="images/nowhere-dawn/screenshot-01.png"
-             alt="Nowhere Dawn gameplay screenshot"
-			 onclick="openLightbox(this.src)">
-      </div>
-
-      <div class="gallery-item">
-        <img src="images/nowhere-dawn/screenshot-02.png"
-             alt="Nowhere Dawn gameplay screenshot"
-			 onclick="openLightbox(this.src)">
-      </div>
-
-      <div class="gallery-item">
-        <img src="images/nowhere-dawn/screenshot-03.png"
-             alt="Nowhere Dawn gameplay screenshot"
-			 onclick="openLightbox(this.src)">
-      </div>
-
-      <div class="gallery-item">
-        <img src="images/nowhere-dawn/screenshot-04.png"
-             alt="Nowhere Dawn gameplay screenshot"
-			 onclick="openLightbox(this.src)">
-      </div>
-
-    </div>
-
-  </section>
-  
-  <div id="lightbox"
-     class="lightbox"
-     onclick="closeLightbox()">
-
-  <span class="lightbox-close">&times;</span>
-
-  <img id="lightbox-image"
-       src=""
-       alt="Large screenshot">
-
-  </div>
-
-  <section>
-
-    <div class="section-label">
-      Other Game
-    </div>
-
-    <div class="other-game">
-
-      <div class="other-game-image">
-        <img src="images/soulup/cover.png"
-             alt="SoulUp">
-      </div>
-
-      <div class="other-game-content">
-
-        <h3>
-          SoulUp
-        </h3>
-
-        <p>
-          A vertical action game combining tower climbing with boss battles.
-          Available on Steam.
-        </p>
-
-        <a class="small-button"
-           href="https://store.steampowered.com/app/4131470/SoulUp/"
-           target="_blank"
-           rel="noopener noreferrer">
-
-          <img src="images/icons/steam.svg"
-               alt="">
-
-          View on Steam
-        </a>
-
-      </div>
-
-    </div>
-
-  </section>
-
-  <section id="social">
-
-    <div class="section-label">
-      Follow GiantK Games
-    </div>
-
-    <p class="social-header">
-      Follow development updates, screenshots and videos from GiantK Games.
-    </p>
-
-    <div class="social-icons">
-
-      <a class="social-icon-button"
-         href="https://x.com/GiantKGames"
-         target="_blank"
-         rel="noopener noreferrer"
-         data-name="X"
-         aria-label="GiantK Games on X">
-
-        <img src="images/icons/x.svg"
-             alt="X">
-      </a>
-
-      <a class="social-icon-button"
-         href="https://www.youtube.com/@giantk_games"
-         target="_blank"
-         rel="noopener noreferrer"
-         data-name="YouTube"
-         aria-label="GiantK Games on YouTube">
-
-        <img src="images/icons/youtube.svg"
-             alt="YouTube">
-      </a>
-
-      <a class="social-icon-button"
-         href="https://www.instagram.com/giantkgames/"
-         target="_blank"
-         rel="noopener noreferrer"
-         data-name="Instagram"
-         aria-label="GiantK Games on Instagram">
-
-        <img src="images/icons/instagram.svg"
-             alt="Instagram">
-      </a>
-
-      <a class="social-icon-button"
-         href="https://www.threads.com/@giantkgames"
-         target="_blank"
-         rel="noopener noreferrer"
-         data-name="Threads"
-         aria-label="GiantK Games on Threads">
-
-        <img src="images/icons/threads.svg"
-             alt="Threads">
-      </a>
-
-      <a class="social-icon-button"
-         href="https://www.facebook.com/GiantKGames/"
-         target="_blank"
-         rel="noopener noreferrer"
-         data-name="Facebook"
-         aria-label="GiantK Games on Facebook">
-
-        <img src="images/icons/facebook.svg"
-             alt="Facebook">
-      </a>
-
-      <a class="social-icon-button"
-         href="https://bsky.app/profile/giantkgames.bsky.social"
-         target="_blank"
-         rel="noopener noreferrer"
-         data-name="Bluesky"
-         aria-label="GiantK Games on Bluesky">
-
-        <img src="images/icons/bluesky.svg"
-             alt="Bluesky">
-      </a>
-
-      <a class="social-icon-button"
-         href="https://space.bilibili.com/3707037328345440"
-         target="_blank"
-         rel="noopener noreferrer"
-         data-name="Bilibili"
-         aria-label="GiantK Games on Bilibili">
-
-        <img src="images/icons/bilibili.svg"
-             alt="Bilibili">
-      </a>
-
-    </div>
-
-  </section>
-
-  <section id="contact" class="contact">
-
-    <div class="section-label">
-      Contact
-    </div>
-
-    <h2>
-      GiantK Games
-    </h2>
-
-    <p>
-      Independent game developer.
-    </p>
-
-    <a class="email"
-       href="mailto:giantk@giant-k.co.kr">
-      giantk@giant-k.co.kr
-    </a>
-
-  </section>
-
-  <footer>
-
-    <div>
-      © 2026 GiantK Games
-    </div>
-
-    <div>
-	  <a href="https://store.steampowered.com/app/4881140/Nowhere_Dawn/" target="_blank">
-	  NOWHERE DAWN
-	  </a>
-	  ·
-	  <a href="https://store.steampowered.com/app/4131470/SoulUp/" target="_blank">
-	  SOULUP
-	  </a>
-	</div>
-
-  </footer>
-
-  <script>
-	function openLightbox(src) {
-	const lightbox = document.getElementById("lightbox");
-	const image = document.getElementById("lightbox-image");
-
-	image.src = src;
-	lightbox.classList.add("active");
-
-	document.body.style.overflow = "hidden";
-	}
-
-	function closeLightbox() {
-	const lightbox = document.getElementById("lightbox");
-
-	lightbox.classList.remove("active");
-
-	document.body.style.overflow = "";
-	}
-
-	document.addEventListener("keydown", function(event) {
-	if (event.key === "Escape") {
-	  closeLightbox();
-	}
-	});
-  </script>
-
+    <footer class="footer">
+      <div><strong>GiantK Games</strong> &nbsp; | &nbsp; <a href="mailto:giantk@giant-k.co.kr">giantk@giant-k.co.kr</a></div>
+      <div class="copyright">© 2026 GiantK Games. All rights reserved.</div>
+    </footer>
+  </main>
+</div>
 </body>
-
 </html>
