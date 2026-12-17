@@ -87,20 +87,19 @@
     .lightbox-caption { color:#c9d3d9; font-size:12px; }
     @media (max-aspect-ratio:4/5) {
       .hero { min-height:100svh; }
-      .hero::before { background-image:url('images/nowhere-dawn/hero-mobile.webp'); background-position:center 45%; }
-      .hero-scene { inset:0; background-image:url('images/nowhere-dawn/hero-mobile.webp'); background-position:center 45%; background-size:cover; -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 60%,transparent 100%); mask-image:linear-gradient(to bottom,#000 0%,#000 60%,transparent 100%); }
+      .hero::before { background-image:url('images/nowhere-dawn/hero-mobile.webp'); background-position:center center; }
+      .hero-scene { inset:0; background-image:url('images/nowhere-dawn/hero-mobile.webp'); background-position:center center; background-size:cover; -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 60%,transparent 100%); mask-image:linear-gradient(to bottom,#000 0%,#000 60%,transparent 100%); }
       .hero-shade { background:linear-gradient(180deg,rgba(8,15,21,.18) 0%,rgba(7,12,17,.30) 25%,rgba(7,12,18,.66) 52%,rgba(14,21,27,.93) 84%,var(--bg) 100%); }
-      .hero-content { width:100%; padding:clamp(95px,14svh,220px) clamp(22px,6vw,45px) 45px; margin:0; text-align:center; }
+      .hero-content { width:100%; padding:30px clamp(22px,6vw,45px); margin:auto 0; text-align:center; }
       .game-logo { max-width:min(90%,420px); max-height:175px; margin:0 auto; object-position:center; }
       .logo-fallback { font-size:clamp(46px,11vw,76px); }
       .tagline { margin:18px auto 26px; font-size:clamp(13px,3.65vw,17px); }
       .actions { align-items:center; } .action { width:min(100%,320px); min-height:46px; justify-content:center; }
       .social { justify-content:center; }
-      .scroll-cue { margin-top:12px; }
+      .scroll-cue { margin-top:0; padding-bottom:20px; }
     }
     @media (max-width:650px) {
       .container { width:calc(100% - 40px); }
-      .hero-content { padding-top:14svh; }
       .section { padding:65px 0; }
       .shots-head { align-items:start; flex-direction:column; gap:10px; }
       .shot-grid { grid-template-columns:1fr; gap:12px; }
