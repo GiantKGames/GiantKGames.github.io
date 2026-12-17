@@ -142,6 +142,22 @@
       .lightbox-caption { margin-bottom:35px; }
       .social { gap:8px; } .social a { width:37px; height:37px; }
     }
+    /* Smartphone portrait: placed AFTER max-width rules to prevent overrides. */
+    @media (max-aspect-ratio:4/5) and (max-width:650px) {
+      .hero { height:100svh; min-height:0; justify-content:flex-end; }
+      .hero-content { width:100%; margin:0 auto; padding:0 12px max(26px,env(safe-area-inset-bottom)); text-align:center; }
+      .game-logo { width:min(64vw,250px); max-height:125px; margin:0 auto; object-position:center; }
+      .tagline { margin:11px auto 16px; font-size:clamp(11px,3vw,13px); }
+      .actions { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; width:100%; }
+      .action { width:auto; min-width:0; min-height:36px; padding:7px 2px; gap:4px; justify-content:center; font-size:clamp(9px,2.5vw,11px); letter-spacing:0; white-space:nowrap; }
+      .action img { width:13px; height:13px; }
+      .action .label-desktop { display:none; }
+      .action .label-portrait { display:inline; }
+      .social { display:flex; flex-wrap:nowrap; justify-content:center; gap:clamp(2px,.9vw,5px); margin-top:16px; }
+      .social a { flex:0 1 auto; width:clamp(25px,7.6vw,32px); height:clamp(25px,7.6vw,32px); min-width:0; }
+      .social img { width:clamp(13px,4vw,17px); height:clamp(13px,4vw,17px); }
+      .scroll-cue { display:none; }
+    }
     @media (min-aspect-ratio:4/5) and (max-width:950px) { .hero-content { padding-left:clamp(24px,5vw,55px); } .game-logo { max-width:420px; } }
     @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition:none!important; } }
   </style>
