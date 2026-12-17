@@ -87,10 +87,10 @@
     .lightbox-caption { color:#c9d3d9; font-size:12px; }
     @media (max-aspect-ratio:4/5) {
       .hero { min-height:100svh; }
-      .hero::before { background-image:url('images/nowhere-dawn/hero-mobile.webp'); }
-      .hero-scene { inset:0 0 25%; background-image:url('images/nowhere-dawn/hero-mobile.webp'); background-position:center top; background-size:contain; -webkit-mask-image:linear-gradient(to bottom,#000 5%,#000 60%,transparent 100%); mask-image:linear-gradient(to bottom,#000 5%,#000 60%,transparent 100%); }
-      .hero-shade { background:linear-gradient(180deg,rgba(8,15,21,.04),rgba(7,12,17,.14) 27%,rgba(7,12,18,.7) 49%,rgba(14,21,27,.95) 78%,var(--bg) 100%); }
-      .hero-content { width:100%; padding:clamp(300px,42svh,540px) clamp(22px,6vw,45px) 45px; margin:0; text-align:center; }
+      .hero::before { background-image:url('images/nowhere-dawn/hero-mobile.webp'); background-position:center 45%; }
+      .hero-scene { inset:0; background-image:url('images/nowhere-dawn/hero-mobile.webp'); background-position:center 45%; background-size:cover; -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 60%,transparent 100%); mask-image:linear-gradient(to bottom,#000 0%,#000 60%,transparent 100%); }
+      .hero-shade { background:linear-gradient(180deg,rgba(8,15,21,.18) 0%,rgba(7,12,17,.30) 25%,rgba(7,12,18,.66) 52%,rgba(14,21,27,.93) 84%,var(--bg) 100%); }
+      .hero-content { width:100%; padding:clamp(95px,14svh,220px) clamp(22px,6vw,45px) 45px; margin:0; text-align:center; }
       .game-logo { max-width:min(90%,420px); max-height:175px; margin:0 auto; object-position:center; }
       .logo-fallback { font-size:clamp(46px,11vw,76px); }
       .tagline { margin:18px auto 26px; font-size:clamp(13px,3.65vw,17px); }
@@ -100,7 +100,7 @@
     }
     @media (max-width:650px) {
       .container { width:calc(100% - 40px); }
-      .hero-content { padding-top:42svh; }
+      .hero-content { padding-top:14svh; }
       .section { padding:65px 0; }
       .shots-head { align-items:start; flex-direction:column; gap:10px; }
       .shot-grid { grid-template-columns:1fr; gap:12px; }
@@ -132,8 +132,8 @@
         <a class="action primary" href="https://store.steampowered.com/app/4881140/Nowhere_Dawn/" target="_blank" rel="noopener noreferrer"><img src="images/icons/steam.svg" alt="">Wishlist on Steam</a>
         <!-- UPDATE the teaser URL when the newest official video is published. Current URL is preserved from the supplied index.html. -->
         <a class="action" href="https://youtu.be/uNPQ-Ch0uZE" target="_blank" rel="noopener noreferrer"><img src="images/icons/play.svg" alt="">Watch Teaser</a>
-        <!-- PRESS KIT: replace this span with an <a class="action" href="YOUR_NEW_PRESS_KIT_URL" ...> once the kit is published. -->
-        <span class="action" aria-disabled="true" title="Press Kit coming soon"><img src="images/icons/presskit.svg" alt="">Press Kit</span>
+        <!-- Official Press Kit (existing Google Drive folder link). -->
+        <a class="action" href="https://drive.google.com/drive/folders/1zSQNx3umNqxjiDA73wBm2z-I6LCBbZEg" target="_blank" rel="noopener noreferrer"><img src="images/icons/presskit.svg" alt="">Press Kit</a>
       </div>
       <nav class="social" aria-label="GiantK Games social accounts">
         <a href="https://x.com/GiantKGames" target="_blank" rel="noopener noreferrer" aria-label="X" title="X"><img src="images/icons/x.svg" alt=""></a>
