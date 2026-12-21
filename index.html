@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0e151b">
-  <meta name="description" content="Nowhere Dawn — A lone survivor in a world lost to the fog. A survival horror game by GiantK Games.">
+  <meta name="description" content="Nowhere Dawn — A lone survivor in a world that has fallen. A survival horror game by GiantK Games.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Nowhere Dawn | GiantK Games">
-  <meta property="og:description" content="A lone survivor in a world lost to the fog.">
+  <meta property="og:description" content="A lone survivor in a world that has fallen.">
   <meta property="og:image" content="https://giantkgames.github.io/images/nowhere-dawn/hero-desktop.webp">
   <title>Nowhere Dawn | GiantK Games</title>
   <style>
@@ -111,7 +111,7 @@
       .game-logo { width:min(64vw,260px); max-height:125px; margin:0 auto; object-position:center; }
       .logo-fallback { font-size:clamp(42px,9vw,65px); }
       .tagline { margin:12px auto 19px; font-size:clamp(11px,2.8vw,14px); }
-      .actions { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:stretch; gap:6px; width:100%; }
+      .actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:stretch; gap:6px; width:100%; }
       .action { width:auto; min-width:0; min-height:36px; padding:7px 3px; gap:5px; justify-content:center; text-align:center; font-size:clamp(9px,2.15vw,11px); letter-spacing:0; white-space:nowrap; }
       .action img { width:14px; height:14px; flex-shrink:0; }
       .action .label-desktop { display:none; }
@@ -148,7 +148,7 @@
       .hero-content { width:100%; margin:0 auto; padding:0 12px max(26px,env(safe-area-inset-bottom)); text-align:center; }
       .game-logo { width:min(64vw,250px); max-height:125px; margin:0 auto; object-position:center; }
       .tagline { margin:11px auto 16px; font-size:clamp(11px,3vw,13px); }
-      .actions { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; width:100%; }
+      .actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px; width:100%; }
       .action { width:auto; min-width:0; min-height:36px; padding:7px 2px; gap:4px; justify-content:center; font-size:clamp(9px,2.5vw,11px); letter-spacing:0; white-space:nowrap; }
       .action img { width:13px; height:13px; }
       .action .label-desktop { display:none; }
@@ -164,17 +164,18 @@
 </head>
 <body>
   <header class="hero" aria-label="Nowhere Dawn">
-    <div class="hero-scene" role="img" aria-label="A lone survivor facing a house in dense fog"></div>
+    <div class="hero-scene" role="img" aria-label="A lone survivor facing infected figures in a deserted town"></div>
     <div class="hero-shade" aria-hidden="true"></div>
     <div class="hero-content">
       <h1>
         <img class="game-logo" src="images/nowhere-dawn/logo.png" alt="NOWHERE DAWN" onerror="this.style.display='none';document.getElementById('logo-fallback').style.display='block'">
         <span class="logo-fallback" id="logo-fallback" aria-hidden="true"><span>NOWHERE</span><span>DAWN</span></span>
       </h1>
-      <p class="tagline">A lone survivor in a world lost to the fog.</p>
+      <p class="tagline">A lone survivor in a world that has fallen.</p>
       <div class="actions">
         <a class="action primary" href="https://store.steampowered.com/app/4881140/Nowhere_Dawn/" target="_blank" rel="noopener noreferrer"><img src="images/icons/steam.svg" alt=""><span class="label-desktop">Wishlist on Steam</span><span class="label-portrait">Wishlist</span></a>
-        <!-- UPDATE the trailer URL when the newest official video is published. Current URL is preserved from the supplied index.html. -->
+        <a class="action" href="https://store.onstove.com/ko/games/105140" target="_blank" rel="noopener noreferrer"><img src="images/icons/stove.svg" alt=""><span class="label-desktop">Wishlist on STOVE</span><span class="label-portrait">STOVE</span></a>
+        <!-- Trailer currently unlisted; switch or temporarily hide this link until the official announcement. -->
         <a class="action" href="https://youtu.be/Glwe3NTbYSM" target="_blank" rel="noopener noreferrer"><img src="images/icons/play.svg" alt=""><span class="label-desktop">Watch Trailer</span><span class="label-portrait">Trailer</span></a>
         <!-- Official Press Kit (existing Google Drive folder link). -->
         <a class="action" href="https://drive.google.com/drive/folders/1zSQNx3umNqxjiDA73wBm2z-I6LCBbZEg" target="_blank" rel="noopener noreferrer"><img src="images/icons/presskit.svg" alt=""><span class="label-desktop">Press Kit</span><span class="label-portrait">Press Kit</span></a>
@@ -197,14 +198,14 @@
   <main class="main-sections">
     <section class="section container" id="about" aria-labelledby="about-title">
       <p class="eyebrow">About the game</p>
-      <h2 id="about-title">Survive the fog.</h2>
-      <p class="description">Nowhere Dawn is a survival horror game. Explore abandoned towns and cities, search for limited resources, and avoid the infected as you follow the traces of other survivors.</p>
+      <h2 id="about-title">Survive what remains.</h2>
+      <p class="description">Nowhere Dawn is a survival horror game set in a collapsed world. Explore abandoned roads, towns, and cities, manage limited resources, and face the infected as you follow the traces of those who disappeared.</p>
     </section>
     <div class="section-line container" aria-hidden="true"></div>
 
     <section class="section container" id="screenshots" aria-labelledby="screenshots-title">
       <div class="shots-head">
-        <div><p class="eyebrow">Screenshots</p><h2 id="screenshots-title">Lost in the fog.</h2></div>
+        <div><p class="eyebrow">Screenshots</p><h2 id="screenshots-title">A world left behind.</h2></div>
         <span class="shots-hint">Click an image to enlarge</span>
       </div>
       <!-- Keep or replace these four images in images/nowhere-dawn/. -->
