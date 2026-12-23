@@ -5,10 +5,10 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <meta content="#0e151b" name="theme-color"/>
-<meta content="Nowhere Dawn is a survival horror game about a lone survivor venturing into mysterious fog, following the traces of those who departed." name="description"/>
+<meta content="Nowhere Dawn is a survival horror game about a lone survivor entering an eerie fog in search of other survivors." name="description"/>
 <meta content="website" property="og:type"/>
 <meta content="Nowhere Dawn | GiantK Games" property="og:title"/>
-<meta content="A survival horror game about a lone survivor following the traces of those who left a world shrouded in mysterious fog." property="og:description"/>
+<meta content="An eerie fog has engulfed towns and cities. A lone survivor ventures into the fog in search of others still alive." property="og:description"/>
 <meta content="https://giantkgames.github.io/images/nowhere-dawn/hero-desktop.webp" property="og:image"/>
 <title>Nowhere Dawn | GiantK Games</title>
 <style>
@@ -53,7 +53,7 @@
     .section { padding:clamp(70px,9vw,120px) 0; }
     .eyebrow { margin:0 0 17px; color:#91a2ae; font-size:11px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; }
     .section h2 { margin:0 0 18px; font-size:clamp(31px,4.3vw,42px); line-height:1.1; letter-spacing:-.035em; }
-    .section p.description { max-width:780px; margin:0; color:var(--muted); font-size:clamp(15px,1.5vw,18px); line-height:1.75; }
+    .section p.description { white-space:pre-line; max-width:780px; margin:0; color:var(--muted); font-size:clamp(15px,1.5vw,18px); line-height:1.75; }
     .section-line { height:1px; background:var(--line); }
     .shots-head { display:flex; align-items:end; justify-content:space-between; gap:20px; margin-bottom:26px; }
     .shots-head h2 { margin-bottom:0; }
@@ -208,8 +208,10 @@
 <main class="main-sections">
 <section aria-labelledby="about-title" class="section container" id="about">
 <p class="eyebrow" data-i18n="aboutLabel">About the game</p>
-<h2 data-i18n="aboutTitle" id="about-title">Traces Left in the Fog</h2>
-<p class="description" data-i18n="aboutDesc">Towns and cities are shrouded in a mysterious fog. One by one, people have changed, and those who remained have left. Nowhere Dawn is a survival horror game about a lone survivor who ventures into the fog, following the traces of those who departed.</p>
+<h2 data-i18n="aboutTitle" id="about-title">A World Devastated by Fog</h2>
+<p class="description" data-i18n="aboutDesc">An eerie fog has engulfed towns and cities. People became infected within the fog, and survivors abandoned their homes.
+
+Nowhere Dawn is a survival horror game about a lone survivor who ventures into the fog in search of others who are still alive.</p>
 </section>
 <div aria-hidden="true" class="section-line container"></div>
 <section aria-labelledby="screenshots-title" class="section container" id="screenshots">
@@ -298,8 +300,8 @@
       const translations = {
 	"en": {
 	"aboutLabel": "About the game",
-	"aboutTitle": "Traces Left in the Fog",
-	"aboutDesc": "Towns and cities are shrouded in a mysterious fog. One by one, people have changed, and those who remained have left. Nowhere Dawn is a survival horror game about a lone survivor who ventures into the fog, following the traces of those who departed.",
+	"aboutTitle": "A World Devastated by Fog",
+	"aboutDesc": "An eerie fog has engulfed towns and cities. People became infected within the fog, and survivors abandoned their homes.\n\nNowhere Dawn is a survival horror game about a lone survivor who ventures into the fog in search of others who are still alive.",
 	"screensLabel": "Screenshots",
 	"shotsHint": "Click an image to enlarge",
 	"developerLabel": "More from the developer",
@@ -316,8 +318,8 @@
   },
   "ko": {
     "aboutLabel": "게임 소개",
-    "aboutTitle": "안개 속에 남겨진 흔적",
-    "aboutDesc": "정체불명의 안개에 뒤덮인 마을과 도시. 사람들은 하나둘 변해갔고, 남은 사람들은 떠났습니다. 『Nowhere Dawn』은 홀로 남겨진 생존자가 떠난 사람들의 흔적을 따라 안개 속으로 향하는 생존 호러 게임입니다.",
+    "aboutTitle": "안개로 무너진 세상",
+    "aboutDesc": "기이한 안개가 마을과 도시를 뒤덮었습니다. 안개 속에서 사람들은 감염되었고, 생존자들은 삶의 터전을 떠났습니다.\n\n『Nowhere Dawn』은 홀로 남은 생존자가 남은 생존자들을 찾아 안개 속으로 나아가는 생존 호러 게임입니다.",
     "screensLabel": "스크린샷",
     "shotsHint": "이미지를 클릭하면 확대됩니다",
     "developerLabel": "개발사의 다른 게임",
@@ -334,8 +336,8 @@
   },
   "ja": {
     "aboutLabel": "ゲームについて",
-    "aboutTitle": "霧の中に残された痕跡",
-    "aboutDesc": "正体不明の霧に覆われた町や都市。人々は一人、また一人と変わり果て、残された人々は去っていきました。『Nowhere Dawn』は、ただ一人残された生存者が、去った人々の痕跡をたどりながら霧の中へと進むサバイバルホラーゲームです。",
+    "aboutTitle": "霧によって崩壊した世界",
+    "aboutDesc": "不気味な霧が町や都市を覆いました。霧の中で人々は感染し、生存者たちは故郷を離れました。\n\n『Nowhere Dawn』は、ひとり取り残された生存者が、ほかの生存者たちを探して霧の中へと進むサバイバルホラーゲームです。",
     "screensLabel": "スクリーンショット",
     "shotsHint": "画像をクリックすると拡大できます",
     "developerLabel": "開発元のその他の作品",
@@ -352,8 +354,8 @@
   },
   "zh-CN": {
     "aboutLabel": "游戏介绍",
-    "aboutTitle": "迷雾中留下的痕迹",
-    "aboutDesc": "城镇与城市被来历不明的浓雾笼罩。人们一个接一个地发生了变化，留下的人们也纷纷离去。《Nowhere Dawn》是一款生存恐怖游戏，讲述一名孤身留下的幸存者追寻离去者的踪迹，走入浓雾之中的故事。",
+    "aboutTitle": "被迷雾摧毁的世界",
+    "aboutDesc": "诡异的迷雾笼罩了城镇与城市。人们在迷雾中受到感染，幸存者们离开了自己的家园。\n\n《Nowhere Dawn》是一款生存恐怖游戏，讲述一名孤身留下的幸存者为了寻找其他幸存者，踏入迷雾之中的故事。",
     "screensLabel": "游戏截图",
     "shotsHint": "点击图片放大查看",
     "developerLabel": "开发者的其他游戏",
