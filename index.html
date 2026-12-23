@@ -5,10 +5,10 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <meta content="#0e151b" name="theme-color"/>
-<meta content="Nowhere Dawn is a survival horror game set in a collapsed world shrouded in thick fog. Explore abandoned places, survive the infected, and uncover secrets hidden in the fog." name="description"/>
+<meta content="Nowhere Dawn is a survival horror game about a lone survivor venturing into mysterious fog, following the traces of those who departed." name="description"/>
 <meta content="website" property="og:type"/>
 <meta content="Nowhere Dawn | GiantK Games" property="og:title"/>
-<meta content="In the thick fog, some have changed. Others have vanished." property="og:description"/>
+<meta content="A survival horror game about a lone survivor following the traces of those who left a world shrouded in mysterious fog." property="og:description"/>
 <meta content="https://giantkgames.github.io/images/nowhere-dawn/hero-desktop.webp" property="og:image"/>
 <title>Nowhere Dawn | GiantK Games</title>
 <style>
@@ -166,6 +166,11 @@
     .language-switch button { padding:5px 0; border:0; background:transparent; color:#99a6af; font-size:12px; cursor:pointer; }
     .language-switch button:hover,.language-switch button[aria-pressed="true"] { color:#fff; }
     .language-switch button[aria-pressed="true"] { font-weight:700; }
+
+/* Compact hero after removing tagline; screenshot gallery without redundant headline */
+.hero-content .game-logo { margin-bottom:24px; }
+.shots-head { margin-bottom:20px; }
+@media (max-aspect-ratio:4/5) { .hero-content .game-logo { margin-bottom:15px; } }
 </style>
 </head>
 <body>
@@ -177,10 +182,10 @@
 <img alt="NOWHERE DAWN" class="game-logo" onerror="this.style.display='none';document.getElementById('logo-fallback').style.display='block'" src="images/nowhere-dawn/logo.png"/>
 <span aria-hidden="true" class="logo-fallback" id="logo-fallback"><span>NOWHERE</span><span>DAWN</span></span>
 </h1>
-<p class="tagline" data-i18n="tagline">In the thick fog, some have changed. Others have vanished.</p>
+
 <div class="actions">
-<a class="action primary" href="https://store.steampowered.com/app/4881140/Nowhere_Dawn/" rel="noopener noreferrer" target="_blank"><img alt="" src="images/icons/steam.svg"/><span class="label-desktop" data-i18n="steamLong">Wishlist on Steam</span><span class="label-portrait" data-i18n="wishlist">Wishlist</span></a>
-<a class="action" href="https://store.onstove.com/ko/games/105140" rel="noopener noreferrer" target="_blank"><img alt="" src="images/icons/stove.svg"/><span class="label-desktop" data-i18n="stoveLong">Wishlist on STOVE</span><span class="label-portrait">STOVE</span></a>
+<a class="action primary" href="https://store.steampowered.com/app/4881140/Nowhere_Dawn/" rel="noopener noreferrer" target="_blank"><img alt="" src="images/icons/steam.svg"/><span class="label-desktop" data-i18n="steamLong">STEAM</span><span class="label-portrait" data-i18n="wishlist">STEAM</span></a>
+<a class="action" href="https://store.onstove.com/ko/games/105140" rel="noopener noreferrer" target="_blank"><img alt="" src="images/icons/stove.svg"/><span class="label-desktop" data-i18n="stoveLong">STOVE</span><span class="label-portrait">STOVE</span></a>
 <!-- Trailer currently unlisted; switch or temporarily hide this link until the official announcement. -->
 <a class="action" href="https://youtu.be/Hj21TbR797s" rel="noopener noreferrer" target="_blank"><img alt="" src="images/icons/play.svg"/><span class="label-desktop" data-i18n="trailerLong">Watch Trailer</span><span class="label-portrait" data-i18n="trailer">Trailer</span></a>
 <!-- Official Press Kit (existing Google Drive folder link). -->
@@ -204,12 +209,12 @@
 <section aria-labelledby="about-title" class="section container" id="about">
 <p class="eyebrow" data-i18n="aboutLabel">About the game</p>
 <h2 data-i18n="aboutTitle" id="about-title">Survive what remains.</h2>
-<p class="description" data-i18n="aboutDesc">Nowhere Dawn is a survival horror game set in a collapsed world where people have changed amid the thick fog, while others have vanished without a trace. Explore abandoned forests, towns, and cities, following the stories of those who changed and the traces left behind by those who disappeared. Face the infected with limited resources, and gradually uncover what happened in this world and the secrets hidden within the fog.</p>
+<p class="description" data-i18n="aboutDesc">Towns and cities are shrouded in a mysterious fog. One by one, people have changed, and those who remained have left. Nowhere Dawn is a survival horror game about a lone survivor who ventures into the fog, following the traces of those who departed.</p>
 </section>
 <div aria-hidden="true" class="section-line container"></div>
 <section aria-labelledby="screenshots-title" class="section container" id="screenshots">
 <div class="shots-head">
-<div><p class="eyebrow" data-i18n="screensLabel">Screenshots</p><h2 data-i18n="screensTitle" id="screenshots-title">A world left behind.</h2></div>
+<div><p class="eyebrow" data-i18n="screensLabel">Screenshots</p></div>
 <span class="shots-hint" data-i18n="shotsHint">Click an image to enlarge</span>
 </div>
 <!-- Keep or replace these four images in images/nowhere-dawn/. -->
@@ -290,7 +295,7 @@
   </script>
 <script>
     (() => {
-      const translations = {"en": {"tagline": "In the thick fog, some have changed. Others have vanished.", "scroll": "Scroll to explore", "aboutLabel": "About the game", "aboutTitle": "Survive what remains.", "aboutDesc": "Nowhere Dawn is a survival horror game set in a collapsed world where people have changed amid the thick fog, while others have vanished without a trace. Explore abandoned forests, towns, and cities, following the stories of those who changed and the traces left behind by those who disappeared. Face the infected with limited resources, and gradually uncover what happened in this world and the secrets hidden within the fog.", "screensLabel": "Screenshots", "screensTitle": "A world left behind.", "shotsHint": "Click an image to enlarge", "developerLabel": "More from the developer", "developerDesc": "Explore more games by GiantK Games on Steam.", "developerLink": "View Steam Developer Page ↗", "pressLabel": "Press & coverage", "pressTitle": "In the press.", "steamLong": "Wishlist on Steam", "wishlist": "Wishlist", "stoveLong": "Wishlist on STOVE", "trailerLong": "Watch Trailer", "trailer": "Trailer", "pressKit": "Press Kit"}, "ko": {"tagline": "짙은 안개 속에서 일부는 변해갔고, 다른 이들은 떠났습니다.", "scroll": "아래로 스크롤", "aboutLabel": "게임 소개", "aboutTitle": "무너진 세계에서 살아남으세요.", "aboutDesc": "『Nowhere Dawn』은 짙은 안개에 뒤덮인 무너진 세계를 배경으로 한 생존 호러 게임입니다. 사람들은 안개 속에서 하나둘 변해갔고, 일부는 마을을 떠났습니다. 버려진 숲과 마을, 도시를 탐색하며 변해간 사람들의 이야기와 떠난 이들이 남긴 흔적을 따라가세요. 제한된 자원으로 감염자에 맞서 살아남고, 이 세계에 무슨 일이 일어났는지와 안개 속에 감춰진 비밀을 조금씩 밝혀내세요.", "screensLabel": "스크린샷", "screensTitle": "사람들이 떠난 세계.", "shotsHint": "이미지를 클릭하면 확대됩니다", "developerLabel": "개발사의 다른 게임", "developerDesc": "Steam에서 GiantK Games의 다른 게임도 확인해 보세요.", "developerLink": "Steam 개발자 페이지 보기 ↗", "pressLabel": "언론 보도", "pressTitle": "언론 속 Nowhere Dawn.", "steamLong": "Steam 위시리스트", "wishlist": "위시리스트", "stoveLong": "STOVE 위시리스트", "trailerLong": "트레일러 보기", "trailer": "트레일러", "pressKit": "프레스킷"}, "ja": {"tagline": "深い霧の中で、変わり果てた人々。そして、町を去った人々。", "scroll": "スクロールして見る", "aboutLabel": "ゲームについて", "aboutTitle": "残された世界を生き抜け。", "aboutDesc": "『Nowhere Dawn』は、深い霧に覆われ崩壊した世界を舞台にしたサバイバルホラーゲームです。人々は霧の中で次第に姿を変え、一部の人々は町を去りました。見捨てられた森や町、都市を探索し、変わり果てた人々の物語と、去った人々が残した痕跡をたどります。限られた資源で感染者の脅威を乗り越え、この世界で何が起きたのか、霧に隠された秘密を少しずつ解き明かしてください。", "screensLabel": "スクリーンショット", "screensTitle": "人々が去った世界。", "shotsHint": "画像をクリックすると拡大できます", "developerLabel": "開発元のその他の作品", "developerDesc": "GiantK Gamesのその他の作品をSteamでご覧ください。", "developerLink": "Steam開発元ページを見る ↗", "pressLabel": "メディア掲載", "pressTitle": "メディア掲載情報", "steamLong": "Steamでウィッシュリストに追加", "wishlist": "ウィッシュリスト", "stoveLong": "STOVEでウィッシュリストに追加", "trailerLong": "トレーラーを見る", "trailer": "トレーラー", "pressKit": "プレスキット"}, "zh-CN": {"tagline": "在浓雾中，有些人逐渐发生了变化，另一些人则离开了。", "scroll": "向下滚动探索", "aboutLabel": "游戏介绍", "aboutTitle": "在残存的世界中求生。", "aboutDesc": "《Nowhere Dawn》是一款以浓雾笼罩的崩塌世界为背景的生存恐怖游戏。人们在雾中逐渐发生变化，一部分人则离开了小镇。探索废弃的森林、小镇与城市，追寻那些发生变化的人们的故事，以及离去者留下的痕迹。利用有限的资源应对感染者的威胁，逐步揭开这个世界发生的事件与隐藏在浓雾中的秘密。", "screensLabel": "游戏截图", "screensTitle": "人们离去后的世界。", "shotsHint": "点击图片放大查看", "developerLabel": "开发者的其他游戏", "developerDesc": "在 Steam 上探索 GiantK Games 的更多游戏。", "developerLink": "查看 Steam 开发者主页 ↗", "pressLabel": "媒体报道", "pressTitle": "媒体报道", "steamLong": "加入 Steam 愿望单", "wishlist": "愿望单", "stoveLong": "加入 STOVE 愿望单", "trailerLong": "观看预告片", "trailer": "预告片", "pressKit": "媒体资料包"}};
+      const translations = {"en": {"scroll": "Scroll to explore", "aboutLabel": "About the game", "aboutTitle": "Survive what remains.", "aboutDesc": "Towns and cities are shrouded in a mysterious fog. One by one, people have changed, and those who remained have left. Nowhere Dawn is a survival horror game about a lone survivor who ventures into the fog, following the traces of those who departed.", "screensLabel": "Screenshots", "shotsHint": "Click an image to enlarge", "developerLabel": "More from the developer", "developerDesc": "Explore more games by GiantK Games on Steam.", "developerLink": "View Steam Developer Page ↗", "pressLabel": "Press & coverage", "pressTitle": "In the press.", "steamLong": "STEAM", "wishlist": "STEAM", "stoveLong": "STOVE", "trailerLong": "Watch Trailer", "trailer": "Trailer", "pressKit": "Press Kit"}, "ko": {"scroll": "아래로 스크롤", "aboutLabel": "게임 소개", "aboutTitle": "무너진 세계에서 살아남으세요.", "aboutDesc": "정체불명의 안개에 뒤덮인 마을과 도시. 사람들은 하나둘 변해갔고, 남은 사람들은 떠났습니다. 『Nowhere Dawn』은 홀로 남겨진 생존자가 떠난 사람들의 흔적을 따라 안개 속으로 향하는 생존 호러 게임입니다.", "screensLabel": "스크린샷", "shotsHint": "이미지를 클릭하면 확대됩니다", "developerLabel": "개발사의 다른 게임", "developerDesc": "Steam에서 GiantK Games의 다른 게임도 확인해 보세요.", "developerLink": "Steam 개발자 페이지 보기 ↗", "pressLabel": "언론 보도", "pressTitle": "언론 속 Nowhere Dawn.", "steamLong": "STEAM", "wishlist": "STEAM", "stoveLong": "STOVE", "trailerLong": "트레일러 보기", "trailer": "트레일러", "pressKit": "프레스킷"}, "ja": {"scroll": "スクロールして見る", "aboutLabel": "ゲームについて", "aboutTitle": "残された世界を生き抜け。", "aboutDesc": "正体不明の霧に覆われた町や都市。人々は一人、また一人と変わり果て、残された人々は去っていきました。『Nowhere Dawn』は、ただ一人残された生存者が、去った人々の痕跡をたどりながら霧の中へと進むサバイバルホラーゲームです。", "screensLabel": "スクリーンショット", "shotsHint": "画像をクリックすると拡大できます", "developerLabel": "開発元のその他の作品", "developerDesc": "GiantK Gamesのその他の作品をSteamでご覧ください。", "developerLink": "Steam開発元ページを見る ↗", "pressLabel": "メディア掲載", "pressTitle": "メディア掲載情報", "steamLong": "STEAM", "wishlist": "STEAM", "stoveLong": "STOVE", "trailerLong": "トレーラーを見る", "trailer": "トレーラー", "pressKit": "プレスキット"}, "zh-CN": {"scroll": "向下滚动探索", "aboutLabel": "游戏介绍", "aboutTitle": "在残存的世界中求生。", "aboutDesc": "城镇与城市被来历不明的浓雾笼罩。人们一个接一个地发生了变化，留下的人们也纷纷离去。《Nowhere Dawn》是一款生存恐怖游戏，讲述一名孤身留下的幸存者追寻离去者的踪迹，走入浓雾之中的故事。", "screensLabel": "游戏截图", "shotsHint": "点击图片放大查看", "developerLabel": "开发者的其他游戏", "developerDesc": "在 Steam 上探索 GiantK Games 的更多游戏。", "developerLink": "查看 Steam 开发者主页 ↗", "pressLabel": "媒体报道", "pressTitle": "媒体报道", "steamLong": "STEAM", "wishlist": "STEAM", "stoveLong": "STOVE", "trailerLong": "观看预告片", "trailer": "预告片", "pressKit": "媒体资料包"}};
       const supported = Object.keys(translations);
       const stored = (() => { try { return localStorage.getItem('gk-language'); } catch (_) { return null; } })();
       const detect = () => {
