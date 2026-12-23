@@ -1,16 +1,17 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0e151b">
-  <meta name="description" content="Nowhere Dawn is a survival horror game set in a collapsed world shrouded in thick fog. Explore abandoned places, survive the infected, and uncover secrets hidden in the fog.">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Nowhere Dawn | GiantK Games">
-  <meta property="og:description" content="In the thick fog, some have changed. Others have vanished.">
-  <meta property="og:image" content="https://giantkgames.github.io/images/nowhere-dawn/hero-desktop.webp">
-  <title>Nowhere Dawn | GiantK Games</title>
-  <style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="#0e151b" name="theme-color"/>
+<meta content="Nowhere Dawn is a survival horror game set in a collapsed world shrouded in thick fog. Explore abandoned places, survive the infected, and uncover secrets hidden in the fog." name="description"/>
+<meta content="website" property="og:type"/>
+<meta content="Nowhere Dawn | GiantK Games" property="og:title"/>
+<meta content="In the thick fog, some have changed. Others have vanished." property="og:description"/>
+<meta content="https://giantkgames.github.io/images/nowhere-dawn/hero-desktop.webp" property="og:image"/>
+<title>Nowhere Dawn | GiantK Games</title>
+<style>
     :root { color-scheme:dark; --bg:#0e151b; --text:#f6f7f8; --muted:#b7c1c9; --soft:#8d9aa4; --line:rgba(255,255,255,.13); }
     * { box-sizing:border-box; }
     html { scroll-behavior:smooth; background:var(--bg); }
@@ -160,98 +161,97 @@
     }
     @media (min-aspect-ratio:4/5) and (max-width:950px) { .hero-content { padding-left:clamp(24px,5vw,55px); } .game-logo { max-width:420px; } }
     @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition:none!important; } }
-  </style>
+  
+    .language-switch { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:18px; padding:0 20px 24px; }
+    .language-switch button { padding:5px 0; border:0; background:transparent; color:#99a6af; font-size:12px; cursor:pointer; }
+    .language-switch button:hover,.language-switch button[aria-pressed="true"] { color:#fff; }
+    .language-switch button[aria-pressed="true"] { font-weight:700; }
+</style>
 </head>
 <body>
-  <header class="hero" aria-label="Nowhere Dawn">
-    <div class="hero-scene" role="img" aria-label="A lone survivor facing infected figures in a deserted town"></div>
-    <div class="hero-shade" aria-hidden="true"></div>
-    <div class="hero-content">
-      <h1>
-        <img class="game-logo" src="images/nowhere-dawn/logo.png" alt="NOWHERE DAWN" onerror="this.style.display='none';document.getElementById('logo-fallback').style.display='block'">
-        <span class="logo-fallback" id="logo-fallback" aria-hidden="true"><span>NOWHERE</span><span>DAWN</span></span>
-      </h1>
-      <p class="tagline">In the thick fog, some have changed. Others have vanished.</p>
-      <div class="actions">
-        <a class="action primary" href="https://store.steampowered.com/app/4881140/Nowhere_Dawn/" target="_blank" rel="noopener noreferrer"><img src="images/icons/steam.svg" alt=""><span class="label-desktop">Wishlist on Steam</span><span class="label-portrait">Wishlist</span></a>
-        <a class="action" href="https://store.onstove.com/ko/games/105140" target="_blank" rel="noopener noreferrer"><img src="images/icons/stove.svg" alt=""><span class="label-desktop">Wishlist on STOVE</span><span class="label-portrait">STOVE</span></a>
-        <!-- Trailer currently unlisted; switch or temporarily hide this link until the official announcement. -->
-        <a class="action" href="https://youtu.be/Hj21TbR797s" target="_blank" rel="noopener noreferrer"><img src="images/icons/play.svg" alt=""><span class="label-desktop">Watch Trailer</span><span class="label-portrait">Trailer</span></a>
-        <!-- Official Press Kit (existing Google Drive folder link). -->
-        <a class="action" href="https://drive.google.com/drive/folders/1zSQNx3umNqxjiDA73wBm2z-I6LCBbZEg" target="_blank" rel="noopener noreferrer"><img src="images/icons/presskit.svg" alt=""><span class="label-desktop">Press Kit</span><span class="label-portrait">Press Kit</span></a>
-      </div>
-      <nav class="social" aria-label="GiantK Games social accounts">
-        <a href="https://x.com/GiantKGames" target="_blank" rel="noopener noreferrer" aria-label="X" title="X"><img src="images/icons/x.svg" alt=""></a>
-        <a href="https://www.youtube.com/@giantk_games" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube"><img src="images/icons/youtube.svg" alt=""></a>
-        <a href="https://www.instagram.com/giantkgames/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><img src="images/icons/instagram.svg" alt=""></a>
-        <a href="https://www.threads.com/@giantkgames" target="_blank" rel="noopener noreferrer" aria-label="Threads" title="Threads"><img src="images/icons/threads.svg" alt=""></a>
-        <a href="https://www.facebook.com/GiantKGames/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><img src="images/icons/facebook.svg" alt=""></a>
-        <a href="https://www.tiktok.com/@giantk_games" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok"><img src="images/icons/tiktok.svg" alt=""></a>
-        <a href="https://bsky.app/profile/giantkgames.bsky.social" target="_blank" rel="noopener noreferrer" aria-label="Bluesky" title="Bluesky"><img src="images/icons/bluesky.svg" alt=""></a>
-        <a href="https://space.bilibili.com/3707037328345440" target="_blank" rel="noopener noreferrer" aria-label="Bilibili" title="Bilibili"><img src="images/icons/bilibili.svg" alt=""></a>
-        <!--<a href="https://www.tiktok.com/@giantk_games" target="_blank" rel="noopener noreferrer" aria-label="Xiaohongshu (temporary TikTok link)" title="Xiaohongshu · temporary TikTok link"><img src="images/icons/xiaohongshu.svg" alt=""></a>-->
-      </nav>
-    </div>
-    <a class="scroll-cue" href="#about" aria-label="Scroll to game information">Scroll to explore <span aria-hidden="true">⌄</span></a>
-  </header>
-
-  <main class="main-sections">
-    <section class="section container" id="about" aria-labelledby="about-title">
-      <p class="eyebrow">About the game</p>
-      <h2 id="about-title">Survive what remains.</h2>
-      <p class="description">Nowhere Dawn is a survival horror game set in a collapsed world where people have changed amid the thick fog, while others have vanished without a trace. Explore abandoned forests, towns, and cities, following the stories of those who changed and the traces left behind by those who disappeared. Face the infected with limited resources, and gradually uncover what happened in this world and the secrets hidden within the fog.</p>
-    </section>
-    <div class="section-line container" aria-hidden="true"></div>
-
-    <section class="section container" id="screenshots" aria-labelledby="screenshots-title">
-      <div class="shots-head">
-        <div><p class="eyebrow">Screenshots</p><h2 id="screenshots-title">A world left behind.</h2></div>
-        <span class="shots-hint">Click an image to enlarge</span>
-      </div>
-      <!-- Keep or replace these four images in images/nowhere-dawn/. -->
-      <div class="shot-grid">
-        <button class="shot" type="button" data-shot="0" aria-label="Enlarge screenshot 1"><img src="images/nowhere-dawn/screenshot-01.png" alt="Nowhere Dawn gameplay screenshot 1" loading="lazy"></button>
-        <button class="shot" type="button" data-shot="1" aria-label="Enlarge screenshot 2"><img src="images/nowhere-dawn/screenshot-02.png" alt="Nowhere Dawn gameplay screenshot 2" loading="lazy"></button>
-        <button class="shot" type="button" data-shot="2" aria-label="Enlarge screenshot 3"><img src="images/nowhere-dawn/screenshot-03.png" alt="Nowhere Dawn gameplay screenshot 3" loading="lazy"></button>
-        <button class="shot" type="button" data-shot="3" aria-label="Enlarge screenshot 4"><img src="images/nowhere-dawn/screenshot-04.png" alt="Nowhere Dawn gameplay screenshot 4" loading="lazy"></button>
-      </div>
-    </section>
-    <div class="section-line container" aria-hidden="true"></div>
-
-    <!-- FUTURE PRESS COVERAGE: this section stays hidden until real articles are selected. -->
-    <section class="section container" id="press" aria-labelledby="press-title" hidden>
-      <p class="eyebrow">Press &amp; coverage</p>
-      <h2 id="press-title">In the press.</h2>
-      <div class="press-items">
-        <!-- Add verified article links, publisher names, and headlines here; then remove hidden from the section. -->
-      </div>
-    </section>
-
-    <section class="section container developer" id="developer" aria-labelledby="developer-title">
-      <div>
-        <p class="eyebrow">More from the developer</p>
-        <h2 id="developer-title">GiantK Games</h2>
-        <p class="description">Explore more games by GiantK Games on Steam.</p>
-      </div>
-      <a class="developer-link" href="https://store.steampowered.com/developer/giantkgames" target="_blank" rel="noopener noreferrer">View Steam Developer Page ↗</a>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div><strong>GiantK Games</strong> &nbsp; | &nbsp; <a href="mailto:giantk@giant-k.co.kr">giantk@giant-k.co.kr</a></div>
-      <div>© 2026 GiantK Games. All rights reserved.</div>
-    </div>
-  </footer>
-
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer" hidden>
-    <button class="lightbox-close" id="lightbox-close" aria-label="Close image viewer" type="button">×</button>
-    <button class="lightbox-prev" id="lightbox-prev" aria-label="Previous screenshot" type="button">‹</button>
-    <img id="lightbox-image" alt="Expanded Nowhere Dawn screenshot">
-    <button class="lightbox-next" id="lightbox-next" aria-label="Next screenshot" type="button">›</button>
-    <div class="lightbox-caption" id="lightbox-caption"></div>
-  </div>
-  <script>
+<header aria-label="Nowhere Dawn" class="hero">
+<div aria-label="A lone survivor facing infected figures in a deserted town" class="hero-scene" role="img"></div>
+<div aria-hidden="true" class="hero-shade"></div>
+<div class="hero-content">
+<h1>
+<img alt="NOWHERE DAWN" class="game-logo" onerror="this.style.display='none';document.getElementById('logo-fallback').style.display='block'" src="images/nowhere-dawn/logo.png"/>
+<span aria-hidden="true" class="logo-fallback" id="logo-fallback"><span>NOWHERE</span><span>DAWN</span></span>
+</h1>
+<p class="tagline" data-i18n="tagline">In the thick fog, some have changed. Others have vanished.</p>
+<div class="actions">
+<a class="action primary" href="https://store.steampowered.com/app/4881140/Nowhere_Dawn/" rel="noopener noreferrer" target="_blank"><img alt="" src="images/icons/steam.svg"/><span class="label-desktop" data-i18n="steamLong">Wishlist on Steam</span><span class="label-portrait" data-i18n="wishlist">Wishlist</span></a>
+<a class="action" href="https://store.onstove.com/ko/games/105140" rel="noopener noreferrer" target="_blank"><img alt="" src="images/icons/stove.svg"/><span class="label-desktop" data-i18n="stoveLong">Wishlist on STOVE</span><span class="label-portrait">STOVE</span></a>
+<!-- Trailer currently unlisted; switch or temporarily hide this link until the official announcement. -->
+<a class="action" href="https://youtu.be/Hj21TbR797s" rel="noopener noreferrer" target="_blank"><img alt="" src="images/icons/play.svg"/><span class="label-desktop" data-i18n="trailerLong">Watch Trailer</span><span class="label-portrait" data-i18n="trailer">Trailer</span></a>
+<!-- Official Press Kit (existing Google Drive folder link). -->
+<a class="action" href="https://drive.google.com/drive/folders/1zSQNx3umNqxjiDA73wBm2z-I6LCBbZEg" rel="noopener noreferrer" target="_blank"><img alt="" src="images/icons/presskit.svg"/><span class="label-desktop" data-i18n="pressKit">Press Kit</span><span class="label-portrait" data-i18n="pressKit">Press Kit</span></a>
+</div>
+<nav aria-label="GiantK Games social accounts" class="social">
+<a aria-label="X" href="https://x.com/GiantKGames" rel="noopener noreferrer" target="_blank" title="X"><img alt="" src="images/icons/x.svg"/></a>
+<a aria-label="YouTube" href="https://www.youtube.com/@giantk_games" rel="noopener noreferrer" target="_blank" title="YouTube"><img alt="" src="images/icons/youtube.svg"/></a>
+<a aria-label="Instagram" href="https://www.instagram.com/giantkgames/" rel="noopener noreferrer" target="_blank" title="Instagram"><img alt="" src="images/icons/instagram.svg"/></a>
+<a aria-label="Threads" href="https://www.threads.com/@giantkgames" rel="noopener noreferrer" target="_blank" title="Threads"><img alt="" src="images/icons/threads.svg"/></a>
+<a aria-label="Facebook" href="https://www.facebook.com/GiantKGames/" rel="noopener noreferrer" target="_blank" title="Facebook"><img alt="" src="images/icons/facebook.svg"/></a>
+<a aria-label="TikTok" href="https://www.tiktok.com/@giantk_games" rel="noopener noreferrer" target="_blank" title="TikTok"><img alt="" src="images/icons/tiktok.svg"/></a>
+<a aria-label="Bluesky" href="https://bsky.app/profile/giantkgames.bsky.social" rel="noopener noreferrer" target="_blank" title="Bluesky"><img alt="" src="images/icons/bluesky.svg"/></a>
+<a aria-label="Bilibili" href="https://space.bilibili.com/3707037328345440" rel="noopener noreferrer" target="_blank" title="Bilibili"><img alt="" src="images/icons/bilibili.svg"/></a>
+<!--<a href="https://www.tiktok.com/@giantk_games" target="_blank" rel="noopener noreferrer" aria-label="Xiaohongshu (temporary TikTok link)" title="Xiaohongshu · temporary TikTok link"><img src="images/icons/xiaohongshu.svg" alt=""></a>-->
+</nav>
+</div>
+<a aria-label="Scroll to game information" class="scroll-cue" data-i18n="scroll" href="#about">Scroll to explore <span aria-hidden="true">⌄</span></a>
+</header>
+<main class="main-sections">
+<section aria-labelledby="about-title" class="section container" id="about">
+<p class="eyebrow" data-i18n="aboutLabel">About the game</p>
+<h2 data-i18n="aboutTitle" id="about-title">Survive what remains.</h2>
+<p class="description" data-i18n="aboutDesc">Nowhere Dawn is a survival horror game set in a collapsed world where people have changed amid the thick fog, while others have vanished without a trace. Explore abandoned forests, towns, and cities, following the stories of those who changed and the traces left behind by those who disappeared. Face the infected with limited resources, and gradually uncover what happened in this world and the secrets hidden within the fog.</p>
+</section>
+<div aria-hidden="true" class="section-line container"></div>
+<section aria-labelledby="screenshots-title" class="section container" id="screenshots">
+<div class="shots-head">
+<div><p class="eyebrow" data-i18n="screensLabel">Screenshots</p><h2 data-i18n="screensTitle" id="screenshots-title">A world left behind.</h2></div>
+<span class="shots-hint" data-i18n="shotsHint">Click an image to enlarge</span>
+</div>
+<!-- Keep or replace these four images in images/nowhere-dawn/. -->
+<div class="shot-grid">
+<button aria-label="Enlarge screenshot 1" class="shot" data-shot="0" type="button"><img alt="Nowhere Dawn gameplay screenshot 1" loading="lazy" src="images/nowhere-dawn/screenshot-01.png"/></button>
+<button aria-label="Enlarge screenshot 2" class="shot" data-shot="1" type="button"><img alt="Nowhere Dawn gameplay screenshot 2" loading="lazy" src="images/nowhere-dawn/screenshot-02.png"/></button>
+<button aria-label="Enlarge screenshot 3" class="shot" data-shot="2" type="button"><img alt="Nowhere Dawn gameplay screenshot 3" loading="lazy" src="images/nowhere-dawn/screenshot-03.png"/></button>
+<button aria-label="Enlarge screenshot 4" class="shot" data-shot="3" type="button"><img alt="Nowhere Dawn gameplay screenshot 4" loading="lazy" src="images/nowhere-dawn/screenshot-04.png"/></button>
+</div>
+</section>
+<div aria-hidden="true" class="section-line container"></div>
+<!-- FUTURE PRESS COVERAGE: this section stays hidden until real articles are selected. -->
+<section aria-labelledby="press-title" class="section container" hidden="" id="press">
+<p class="eyebrow" data-i18n="pressLabel">Press &amp; coverage</p>
+<h2 data-i18n="pressTitle" id="press-title">In the press.</h2>
+<div class="press-items">
+<!-- Add verified article links, publisher names, and headlines here; then remove hidden from the section. -->
+</div>
+</section>
+<section aria-labelledby="developer-title" class="section container developer" id="developer">
+<div>
+<p class="eyebrow" data-i18n="developerLabel">More from the developer</p>
+<h2 id="developer-title">GiantK Games</h2>
+<p class="description" data-i18n="developerDesc">Explore more games by GiantK Games on Steam.</p>
+</div>
+<a class="developer-link" data-i18n="developerLink" href="https://store.steampowered.com/developer/giantkgames" rel="noopener noreferrer" target="_blank">View Steam Developer Page ↗</a>
+</section>
+</main>
+<footer class="site-footer">
+<nav aria-label="Select language" class="language-switch"><button aria-pressed="false" data-lang="en" type="button">English</button><button aria-pressed="false" data-lang="ko" type="button">한국어</button><button aria-pressed="false" data-lang="ja" type="button">日本語</button><button aria-pressed="false" data-lang="zh-CN" type="button">简体中文</button></nav><div class="container footer-inner">
+<div><strong>GiantK Games</strong>   |   <a href="mailto:giantk@giant-k.co.kr">giantk@giant-k.co.kr</a></div>
+<div>© 2026 GiantK Games. All rights reserved.</div>
+</div>
+</footer>
+<div aria-label="Screenshot viewer" aria-modal="true" class="lightbox" hidden="" id="lightbox" role="dialog">
+<button aria-label="Close image viewer" class="lightbox-close" id="lightbox-close" type="button">×</button>
+<button aria-label="Previous screenshot" class="lightbox-prev" id="lightbox-prev" type="button">‹</button>
+<img alt="Expanded Nowhere Dawn screenshot" id="lightbox-image"/>
+<button aria-label="Next screenshot" class="lightbox-next" id="lightbox-next" type="button">›</button>
+<div class="lightbox-caption" id="lightbox-caption"></div>
+</div>
+<script>
     (() => {
       const shots = Array.from(document.querySelectorAll('.shot'));
       const viewer = document.getElementById('lightbox');
@@ -288,5 +288,33 @@
       });
     })();
   </script>
-</body>
+<script>
+    (() => {
+      const translations = {"en": {"tagline": "In the thick fog, some have changed. Others have vanished.", "scroll": "Scroll to explore", "aboutLabel": "About the game", "aboutTitle": "Survive what remains.", "aboutDesc": "Nowhere Dawn is a survival horror game set in a collapsed world where people have changed amid the thick fog, while others have vanished without a trace. Explore abandoned forests, towns, and cities, following the stories of those who changed and the traces left behind by those who disappeared. Face the infected with limited resources, and gradually uncover what happened in this world and the secrets hidden within the fog.", "screensLabel": "Screenshots", "screensTitle": "A world left behind.", "shotsHint": "Click an image to enlarge", "developerLabel": "More from the developer", "developerDesc": "Explore more games by GiantK Games on Steam.", "developerLink": "View Steam Developer Page ↗", "pressLabel": "Press & coverage", "pressTitle": "In the press.", "steamLong": "Wishlist on Steam", "wishlist": "Wishlist", "stoveLong": "Wishlist on STOVE", "trailerLong": "Watch Trailer", "trailer": "Trailer", "pressKit": "Press Kit"}, "ko": {"tagline": "짙은 안개 속에서 일부는 변해갔고, 다른 이들은 떠났습니다.", "scroll": "아래로 스크롤", "aboutLabel": "게임 소개", "aboutTitle": "무너진 세계에서 살아남으세요.", "aboutDesc": "『Nowhere Dawn』은 짙은 안개에 뒤덮인 무너진 세계를 배경으로 한 생존 호러 게임입니다. 사람들은 안개 속에서 하나둘 변해갔고, 일부는 마을을 떠났습니다. 버려진 숲과 마을, 도시를 탐색하며 변해간 사람들의 이야기와 떠난 이들이 남긴 흔적을 따라가세요. 제한된 자원으로 감염자에 맞서 살아남고, 이 세계에 무슨 일이 일어났는지와 안개 속에 감춰진 비밀을 조금씩 밝혀내세요.", "screensLabel": "스크린샷", "screensTitle": "사람들이 떠난 세계.", "shotsHint": "이미지를 클릭하면 확대됩니다", "developerLabel": "개발사의 다른 게임", "developerDesc": "Steam에서 GiantK Games의 다른 게임도 확인해 보세요.", "developerLink": "Steam 개발자 페이지 보기 ↗", "pressLabel": "언론 보도", "pressTitle": "언론 속 Nowhere Dawn.", "steamLong": "Steam 위시리스트", "wishlist": "위시리스트", "stoveLong": "STOVE 위시리스트", "trailerLong": "트레일러 보기", "trailer": "트레일러", "pressKit": "프레스킷"}, "ja": {"tagline": "深い霧の中で、変わり果てた人々。そして、町を去った人々。", "scroll": "スクロールして見る", "aboutLabel": "ゲームについて", "aboutTitle": "残された世界を生き抜け。", "aboutDesc": "『Nowhere Dawn』は、深い霧に覆われ崩壊した世界を舞台にしたサバイバルホラーゲームです。人々は霧の中で次第に姿を変え、一部の人々は町を去りました。見捨てられた森や町、都市を探索し、変わり果てた人々の物語と、去った人々が残した痕跡をたどります。限られた資源で感染者の脅威を乗り越え、この世界で何が起きたのか、霧に隠された秘密を少しずつ解き明かしてください。", "screensLabel": "スクリーンショット", "screensTitle": "人々が去った世界。", "shotsHint": "画像をクリックすると拡大できます", "developerLabel": "開発元のその他の作品", "developerDesc": "GiantK Gamesのその他の作品をSteamでご覧ください。", "developerLink": "Steam開発元ページを見る ↗", "pressLabel": "メディア掲載", "pressTitle": "メディア掲載情報", "steamLong": "Steamでウィッシュリストに追加", "wishlist": "ウィッシュリスト", "stoveLong": "STOVEでウィッシュリストに追加", "trailerLong": "トレーラーを見る", "trailer": "トレーラー", "pressKit": "プレスキット"}, "zh-CN": {"tagline": "在浓雾中，有些人逐渐发生了变化，另一些人则离开了。", "scroll": "向下滚动探索", "aboutLabel": "游戏介绍", "aboutTitle": "在残存的世界中求生。", "aboutDesc": "《Nowhere Dawn》是一款以浓雾笼罩的崩塌世界为背景的生存恐怖游戏。人们在雾中逐渐发生变化，一部分人则离开了小镇。探索废弃的森林、小镇与城市，追寻那些发生变化的人们的故事，以及离去者留下的痕迹。利用有限的资源应对感染者的威胁，逐步揭开这个世界发生的事件与隐藏在浓雾中的秘密。", "screensLabel": "游戏截图", "screensTitle": "人们离去后的世界。", "shotsHint": "点击图片放大查看", "developerLabel": "开发者的其他游戏", "developerDesc": "在 Steam 上探索 GiantK Games 的更多游戏。", "developerLink": "查看 Steam 开发者主页 ↗", "pressLabel": "媒体报道", "pressTitle": "媒体报道", "steamLong": "加入 Steam 愿望单", "wishlist": "愿望单", "stoveLong": "加入 STOVE 愿望单", "trailerLong": "观看预告片", "trailer": "预告片", "pressKit": "媒体资料包"}};
+      const supported = Object.keys(translations);
+      const stored = (() => { try { return localStorage.getItem('gk-language'); } catch (_) { return null; } })();
+      const detect = () => {
+        for (const language of (navigator.languages || [navigator.language || 'en'])) {
+          const value = language.toLowerCase();
+          if (value.startsWith('ko')) return 'ko';
+          if (value.startsWith('ja')) return 'ja';
+          if (value === 'zh-cn' || value.startsWith('zh-hans') || value.startsWith('zh-sg') || value === 'zh') return 'zh-CN';
+          if (value.startsWith('en')) return 'en';
+        }
+        return 'en';
+      };
+      function setLanguage(lang, save) {
+        if (!supported.includes(lang)) lang = 'en';
+        document.documentElement.lang = lang;
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.getAttribute('data-i18n');
+          if (translations[lang][key]) el.textContent = translations[lang][key];
+        });
+        document.querySelectorAll('.language-switch button').forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.lang === lang)));
+        if (save) { try { localStorage.setItem('gk-language', lang); } catch (_) {} }
+      }
+      document.querySelectorAll('.language-switch button').forEach(btn => btn.addEventListener('click', () => setLanguage(btn.dataset.lang, true)));
+      setLanguage(supported.includes(stored) ? stored : detect(), false);
+    })();
+</script></body>
 </html>
